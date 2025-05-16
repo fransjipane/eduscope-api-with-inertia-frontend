@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('newsletters', function (Blueprint $table) {
             $table->id();
-            $table->enum('status', ['DRAFT', 'PUBLISHED']); // Update enum
-            $table->dateTime('send_at');
+            $table->enum('status', ['DRAFT', 'IN_REVIEW',  'PUBLISHED']); // Update enum
+            $table->dateTime('send_at')->nullable();
             $table->timestamps();
         });
     }

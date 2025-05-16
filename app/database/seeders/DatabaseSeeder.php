@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -20,6 +21,15 @@ class DatabaseSeeder extends Seeder
             'last_name' => 'User',
             'email' => 'test@example.com',
             'password' => 'Azerty123',
+        ]);
+
+        $this->call([
+            CategorySeeder::class,
+            NewsletterSeeder::class,
+            NewsitemSeeder::class,
+            LinkSeeder::class,
+            SubscriberSeeder::class,
+            NewsitemLinkSeeder::class,
         ]);
     }
 }
