@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Category;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -13,11 +14,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        User::factory(10)->create();
 
         User::factory()->create([
-            'name' => 'Test User',
+            'first_name' => 'Test',
+            'last_name' => 'User',
             'email' => 'test@example.com',
+            'password' => 'Azerty123',
+        ]);
+
+        $this->call([
+            CategorySeeder::class,
+            NewsletterSeeder::class,
+            NewsitemSeeder::class,
+            LinkSeeder::class,
+            SubscriberSeeder::class,
+            NewsitemLinkSeeder::class,
         ]);
     }
 }
