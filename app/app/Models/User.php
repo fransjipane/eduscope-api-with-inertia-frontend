@@ -50,6 +50,6 @@ class User extends Authenticatable
 
     public function newsitems()
     {
-        $this->hasMany(Newsitem::class);
+        return $this->hasMany(Newsitem::class);
     }
 }

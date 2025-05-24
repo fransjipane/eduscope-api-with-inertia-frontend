@@ -8,6 +8,6 @@ class Link extends Model
 {
     public function newsitems()
     {
-        $this->belongsToMany(Newsitem::class);
+        return $this->belongsToMany(Newsitem::class);
     }
 }

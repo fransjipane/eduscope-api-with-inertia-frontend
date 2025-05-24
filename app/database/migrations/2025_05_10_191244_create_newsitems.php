@@ -16,9 +16,8 @@ return new class extends Migration
             $table->foreignId('newsletters_id')->constrained();
             $table->foreignId('writers_id')->constrained()->references('id')->on('users');
             $table->foreignId('categories_id')->constrained();
-            $table->enum('status', ['DRAFT', 'PUBLISHED']); // Update enum
+            $table->enum('status', ['SENT', 'DECLINED', 'DRAFT', 'READY']);
             $table->string('title');
-            $table->longText('text');
             $table->string('image_url')->nullable();
             $table->string('image_alt');
             $table->string('admin_comment')->nullable();
