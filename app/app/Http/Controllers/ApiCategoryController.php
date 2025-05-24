@@ -12,7 +12,7 @@ class ApiCategoryController extends Controller
 {
     public function getCategories()
     {
-        $categories = Category::orderBy('title', 'desc')->get();
+        $categories = Category::orderBy('title', 'asc')->get();
 
         return CategoryResource::collection($categories);
     }
@@ -26,16 +26,40 @@ class ApiCategoryController extends Controller
 
     public function addCategory(Request $request)
     {
-        //
+        $request->validate([
+            'title' => 'required|string|max:125|unique:categories,title',
+            'weight' => 'required|integer|min:0',
+        ]);
+
+        $category = new Category($request->all());
+        $category->save();
+
+        return ['message' => 'The category has been created'];
     }
 
     public function updateCategory(Request $request, $id)
     {
-        //
+        $category = Category::findOrFail($id);
+
+        $request->validate([
+            'title' => 'string|max:125|unique:categories,title',
+            'weight' => 'integer|min:0',
+        ]);
+
+        $category->update([
+            'title' => $request->title,
+            'weight' => $request->weight,
+        ]);
+
+        return ['message' => 'The category has been updated'];
     }
 
     public function deleteCategory($id)
     {
-        //
+        $category = Category::findOrFail($id);
+
+        $category->delete();
+
+        return ['message' => 'The category ' . $category->title . ' has been deleted.'];
     }
 }
