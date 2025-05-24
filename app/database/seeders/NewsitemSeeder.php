@@ -27,9 +27,9 @@ class NewsitemSeeder extends Seeder
         }
 
         $newsItem = Newsitem::create([
-            'newsletters_id' => $newsletter->id,
-            'writers_id' => $writer->id,
-            'categories_id' => $category->id,
+            'newsletter_id' => $newsletter->id,
+            'writer_id' => $writer->id,
+            'category_id' => $category->id,
             'status' => 'DRAFT',
             'title' => 'Eerste nieuwsitem',
             'image_url' => null,
@@ -46,7 +46,7 @@ class NewsitemSeeder extends Seeder
 
         foreach ($sections as $index => $text) {
             Section::create([
-                'newsitems_id' => $newsItem->id,
+                'newsitem_id' => $newsItem->id,
                 'order' => $index + 1,
                 'text' => $text,
             ]);

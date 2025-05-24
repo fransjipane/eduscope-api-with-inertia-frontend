@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('sections', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('newsitems_id')->constrained()->onDelete('cascade');
+            $table->foreignId('newsitem_id')->constrained()->onDelete('cascade');
             $table->integer('order');
             $table->longText('text');
             $table->timestamps();

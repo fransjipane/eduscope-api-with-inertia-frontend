@@ -13,9 +13,9 @@ return new class extends Migration
     {
         Schema::create('newsitems', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('newsletters_id')->constrained();
-            $table->foreignId('writers_id')->constrained()->references('id')->on('users');
-            $table->foreignId('categories_id')->constrained();
+            $table->foreignId('newsletter_id')->constrained();
+            $table->foreignId('writer_id')->constrained()->references('id')->on('users');
+            $table->foreignId('category_id')->constrained();
             $table->enum('status', ['SENT', 'DECLINED', 'DRAFT', 'READY']);
             $table->string('title');
             $table->string('image_url')->nullable();

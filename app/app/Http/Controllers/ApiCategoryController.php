@@ -19,7 +19,7 @@ class ApiCategoryController extends Controller
 
     public function getNewsitemsByCategory($id)
     {
-        $category = Category::with('newsitems')->findOrFail($id);
+        $category = Category::with('newsitems.sections')->findOrFail($id);
 
         return new CategoryLongResource($category);
     }
