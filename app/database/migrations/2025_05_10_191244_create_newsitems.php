@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('newsitems', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('newsletter_id')->constrained();
+            $table->foreignId('newsletter_id')->nullable()->constrained();
             $table->foreignId('writer_id')->constrained()->references('id')->on('users');
             $table->foreignId('category_id')->constrained();
-            $table->enum('status', ['SENT', 'DECLINED', 'DRAFT', 'READY']);
+            $table->enum('status', ['SENT', 'DECLINED', 'DRAFT', 'READY'])->default('DRAFT');
             $table->string('title');
             $table->string('image_url')->nullable();
             $table->string('image_alt');

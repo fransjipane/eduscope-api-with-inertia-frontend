@@ -6,6 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Newsitem extends Model
 {
+
+    protected $fillable = ['title', 'category_id', 'image_url', 'image_alt', 'sections', 'writer_id'];
+
     public function letter()
     {
         return  $this->belongsTo(Newsletter::class);
@@ -28,6 +31,6 @@ class Newsitem extends Model
 
     public function links()
     {
-        return $this->belongsToMany(Link::class);
+        return $this->belongsToMany(Link::class, 'newsitem_link');
     }
 }
