@@ -6,8 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class Category extends Model
 {
+    protected $fillable = ['title', 'weight'];
+
     public function newsitems()
     {
-        $this->hasMany(Newsitem::class);
+        return $this->hasMany(Newsitem::class);
     }
 }
