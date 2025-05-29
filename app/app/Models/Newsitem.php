@@ -6,23 +6,31 @@ use Illuminate\Database\Eloquent\Model;
 
 class Newsitem extends Model
 {
+
+    protected $fillable = ['title', 'category_id', 'image_url', 'image_alt', 'sections', 'writer_id'];
+
     public function letter()
     {
-        $this->belongsTo(Newsletter::class);
+        return  $this->belongsTo(Newsletter::class);
     }
 
     public function writer()
     {
-        $this->belongsTo(User::class);
+        return $this->belongsTo(User::class);
     }
 
     public function category()
     {
-        $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class);
+    }
+
+    public function sections()
+    {
+        return $this->hasMany(Section::class)->orderBy('order');
     }
 
     public function links()
     {
-        $this->belongsToMany(Link::class);
+        return $this->belongsToMany(Link::class, 'newsitem_link');
     }
 }
