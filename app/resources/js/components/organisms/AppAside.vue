@@ -1,0 +1,151 @@
+<script setup>
+import LeftArrow from '../icons/LeftArrow.vue';
+import { Link } from '@inertiajs/vue3';
+
+  const props = defineProps({
+    open: Boolean,
+    categories: Array,
+  })
+
+  defineEmits(['close'])
+</script>
+
+<template>
+  <Transition name="slide-left-right">
+  <aside
+    v-show="open"
+    class="sidebar"
+    id="sidebar-nav"
+    role="navigation"
+    aria-label="Hoofdnavigatie"
+  >
+    <nav>
+      <div class="close">
+        <button class="menu-button"
+          @click="$emit('close')"
+          aria-label="Navigatie sluiten"
+        >
+          <span class="visually-hidden">Sluiten</span>
+          <LeftArrow/>
+        </button>
+      </div>
+      <ul>
+        <li>
+        <Link
+        href="/"
+        @click="$emit('close')"
+        :class="{ 'active': $page.url === '/' }"
+        >
+          Alle rubrieken
+        </Link>
+      </li>
+      <li v-for="category in categories" :key="category.id">
+        <Link
+        :href="'/rubriek/' + category.id"
+        @click="$emit('close')"
+        :class="{ 'active': $page.url === '/rubriek/' + category.id }"
+        >
+          {{ category.title }}
+        </Link>
+      </li>
+      </ul>
+    </nav>
+  </aside>
+  </Transition>
+  <Transition name="fade">
+  <span v-if="open" class="backdrop"></span>
+  </Transition>
+</template>
+
+<style scoped lang="scss">
+
+.sidebar {
+  display: block;
+  position: fixed;
+  width: 80%;
+  min-height: 100%;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-color: var(--color-background);
+  padding: var(--container-padding);
+
+  .close {
+    margin-bottom: 1rem;
+  }
+
+  li {
+    margin-bottom: .75rem;
+
+    a {
+      display: flex;
+      align-items: center;
+      padding: .75rem 1rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      border: 2px solid var(--color-primary);
+      border-radius: 50px;
+
+      &.active:not(.button) {
+      color: var(--color-background);
+      border-color: var(--color-accent);
+      background-color: var(--color-accent);
+
+      &:hover {
+        background-color: var(--color-accent-focus);
+      }
+    }
+
+      &:hover {
+        background-color: var(--color-background-tint);
+      }
+    }
+  }
+}
+
+.backdrop {
+  content: '';
+  position: fixed;
+  top: 0;
+  height: 100vh;
+  width: 100vw;
+  background: #000000;
+  opacity: .4;
+}
+
+// Transition
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.fade-enter-to,
+.fade-leave-from {
+  opacity: 0.4;
+}
+
+.slide-left-right-enter-active,
+.slide-left-right-leave-active {
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.slide-left-right-enter-from,
+.slide-left-right-leave-to {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.slide-left-right-enter-to,
+.slide-left-right-leave-from {
+  transform: translateX(0);
+  opacity: 1;
+}
+</style>
