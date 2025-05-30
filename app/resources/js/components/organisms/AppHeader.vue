@@ -4,7 +4,7 @@ import IconSidebar from '../icons/IconSidebar.vue'
 
 
 defineProps({
-  menuOpen: Boolean,
+    menuOpen: Boolean,
 })
 
 defineEmits(['toggle-menu'])
@@ -12,28 +12,23 @@ defineEmits(['toggle-menu'])
 </script>
 
 <template>
-  <header>
-    <div class="container header-container">
-      <div>
-        <button
-        class="menu-button"
-        @click="$emit('toggle-menu')"
-        aria-label="Navigatiemenu openen of sluiten"
-        :aria-expanded="menuOpen"
-        aria-controls="sidebar-nav"
-      >
-      <span class="visually-hidden">Menu</span>
-       <IconSidebar/>
-      </button>
-     </div>
-      <div>
-        <img class="logo" src="../../../img/eduscope.png" alt="Eduscope Logo">
-      </div>
-      <div>
-        <Link class="button" href="/nieuwsbrief">Nieuwsbrief</Link>
-    </div>
-    </div>
-  </header>
+    <header>
+        <div class="container header-container">
+            <div>
+                <button class="menu-button" @click="$emit('toggle-menu')" aria-label="Navigatiemenu openen of sluiten"
+                    :aria-expanded="menuOpen" aria-controls="sidebar-nav">
+                    <span class="visually-hidden">Menu</span>
+                    <IconSidebar />
+                </button>
+            </div>
+            <div>
+                <img class="logo" src="../../../img/eduscope.png" alt="Eduscope Logo">
+            </div>
+            <div>
+                <Link class="button" href="/nieuwsbrief">Nieuwsbrief</Link>
+            </div>
+        </div>
+    </header>
 </template>
 
 <style lang="scss" scoped>
@@ -41,27 +36,33 @@ header {
     border-bottom: var(--border-grey-thin);
 
     .header-container {
-    display: flex;
-    height: 4rem;
-    align-items: center;
-    justify-content: center;
+        display: flex;
+        height: 4rem;
+        align-items: center;
+        justify-content: center;
 
-    a {
-      box-shadow: unset;
+        a {
+            box-shadow: unset;
+        }
+
+        div {
+            flex: 1;
+            display: flex;
+
+            &:nth-child(2) {
+                justify-content: center;
+            }
+
+            &:nth-child(3) {
+                justify-content: end;
+            }
+        }
     }
+}
 
-    div {
-      flex: 1;
-      display: flex;
-
-      &:nth-child(2) {
-      justify-content: center;
-      }
-
-      &:nth-child(3) {
-      justify-content: end;
-      }
+@media (min-width: 50rem) {
+    header .menu-button {
+        display: none;
     }
-  }
 }
 </style>

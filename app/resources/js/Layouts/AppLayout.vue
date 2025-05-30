@@ -13,13 +13,26 @@ defineProps({
 </script>
 
 <template>
-    <AppHeader @toggle-menu="isAsideOpen = !isAsideOpen" :menu-open="isAsideOpen"/>
-    <AppAside :categories="categories" :open="isAsideOpen" @close="isAsideOpen = false"></AppAside>
+    <AppHeader @toggle-menu="isAsideOpen = !isAsideOpen" :menu-open="isAsideOpen" />
     <main class="container">
-       <slot></slot>
+        <AppAside :categories="categories" :open="isAsideOpen" @close="isAsideOpen = false"></AppAside>
+        <div class="main-content">
+            <slot></slot>
+        </div>
     </main>
 </template>
 
 <style lang="scss" scoped>
+@media (min-width: 50rem) {
+    main {
+        display: grid;
+        grid-template-columns: 15rem 1fr;
+        gap: 0;
+    }
 
+    .main-content {
+        min-width: 100%;
+        padding: 0 1rem;
+    }
+}
 </style>
