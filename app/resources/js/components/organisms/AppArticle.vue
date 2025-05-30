@@ -1,46 +1,38 @@
-<script setup lang="ts">
+<script setup>
 import IconClock from '@/components/icons/IconClock.vue';
+import { computed, defineProps } from 'vue';
+import { useTimeAgo } from '../../composables/timeAgo';
+
+
+const props = defineProps({
+    newsitem: Object
+})
+
+const publishedAgo = computed(() => useTimeAgo(props.newsitem.created_at));
 
 
 </script>
 
 <template>
-    <main>
-        <article>
-            <h1>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus, cumque!</h1>
-            <div class="info">
-                <div class="author"><span class="author-label">Remco Minner</span></div>
-                <div class="posted">
-                    <IconClock class="clock-icon" /><time datetime="2025-05-22T22:01:22+02:00">22-05-2025 - 13:05</time>
-                </div>
+    <article>
+        <h1>{{ newsitem.title }}</h1>
+        <div class="info">
+            <div class="author"><span class="author-label">{{ newsitem.writer.first_name + " " +
+                newsitem.writer.last_name }}</span></div>
+            <div class="posted">
+                <IconClock class="clock-icon" /><time ::datetime="newsitem.updated_at">{{ publishedAgo
+                }}</time>
             </div>
-            <!-- Maybe opening image -->
-            <figure>
-                <img src="https://images.pexels.com/photos/1106468/pexels-photo-1106468.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                    alt="Article image">
-            </figure>
-            <p>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quam blanditiis ipsam vitae accusantium
-                exercitationem id ex tenetur quod eius hic repudiandae voluptatem debitis iste magni molestiae,
-                assumenda culpa minus voluptate.
-            </p>
-            <p>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quam blanditiis ipsam vitae accusantium
-                exercitationem id ex tenetur quod eius hic repudiandae voluptatem debitis iste magni molestiae,
-                assumenda culpa minus voluptate.
-            </p>
-            <p>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quam blanditiis ipsam vitae accusantium
-                exercitationem id ex tenetur quod eius hic repudiandae voluptatem debitis iste magni molestiae,
-                assumenda culpa minus voluptate.
-            </p>
-            <p>
-                Lorem ipsum dolor sit, amet consectetur adipisicing elit. Quam blanditiis ipsam vitae accusantium
-                exercitationem id ex tenetur quod eius hic repudiandae voluptatem debitis iste magni molestiae,
-                assumenda culpa minus voluptate.
-            </p>
-        </article>
-    </main>
+        </div>
+        <!-- Maybe opening image -->
+        <figure>
+            <img src="https://images.pexels.com/photos/1106468/pexels-photo-1106468.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                :alt="newsitem.img_alt">
+        </figure>
+        <p v-for="section in newsitem.sections" :key="section.order">
+            {{ section.text }}
+        </p>
+    </article>
 </template>
 
 <style lang="scss" scoped>
@@ -82,32 +74,14 @@ p {
     order: 4;
 }
 
-
-.posted {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    order: 3;
-
-    .clock-icon {
-        width: 1.1rem;
-        color: var(--color-text-grey);
-        margin-right: .3rem;
-    }
-
-    time {
-        color: var(--color-text-grey);
-        font-size: .9rem;
-        font-weight: 400;
-    }
-}
-
 article {
+    width: 100%;
     padding: 1rem 0;
     margin-bottom: 1rem;
     border-bottom: var(--border-grey-thin);
     display: flex;
     flex-direction: column;
+
 
     .info {
         margin: .5rem 0;

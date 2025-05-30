@@ -118,10 +118,26 @@ figure>img {
     aspect-ratio: 16 / 9;
 }
 
-time {
-    font-size: .9rem;
-    font-weight: 300;
+.posted {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    order: 3;
+
+    time {
+        color: var(--color-text-grey);
+        font-size: .9rem;
+        font-weight: 300;
+    }
+
+    .clock-icon {
+        width: 1.1rem;
+        color: var(--color-text-grey);
+        margin-right: .3rem;
+    }
 }
+
+
 
 .overlay-link {
     position: absolute;

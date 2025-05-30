@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { useTimeAgo } from '../../composables/timeAgo'
 import { Link } from '@inertiajs/vue3';
+import IconClock from '@/components/icons/IconClock.vue';
 
 const props = defineProps({
   newsitem: Object
@@ -15,7 +16,12 @@ const publishedAgo = computed(() => useTimeAgo(props.newsitem.created_at));
   <li>
     <div class="content">
       <h3>{{ newsitem.title }}</h3>
-      <time :datetime="newsitem.updated_at">{{ publishedAgo }}</time>
+      <div class="posted">
+        <IconClock class="clock-icon" />
+        <time :datetime="newsitem.updated_at">
+          {{ publishedAgo }}
+        </time>
+      </div>
       <p v-ellipsis="{ length: 200, symbol: '...' }">{{ newsitem.sections[0].text + " " +
         newsitem.sections[1].text }}
       </p>
@@ -45,6 +51,10 @@ li {
   .content {
     order: 2;
     padding: 2rem;
+
+    .posted {
+      margin-top: .2rem;
+    }
 
     h3 {
       font-size: 1.3rem;

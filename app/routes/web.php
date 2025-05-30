@@ -20,6 +20,16 @@ Route::get('/', function () {
     ]);
 });
 
+Route::get('/{id}', function ($id) {
+    $categories = Category::all();
+    $newsitem = Newsitem::with(['sections', 'writer'])->findOrFail($id);
+
+    return Inertia::render('Article', [
+        'categories' => $categories,
+        'newsitem' => $newsitem,
+    ]);
+})->whereNumber('id');
+
 Route::get('/rubriek/{id}', function () {
     $categories = Category::all();
 

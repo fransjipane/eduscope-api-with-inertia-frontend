@@ -22,7 +22,10 @@ defineEmits(['toggle-menu'])
                 </button>
             </div>
             <div>
+                <Link href="/">
                 <img class="logo" src="../../../img/eduscope.png" alt="Eduscope Logo">
+                <span class="visually-hidden">Home</span>
+                </Link>
             </div>
             <div>
                 <Link class="button" href="/nieuwsbrief">Nieuwsbrief</Link>
@@ -42,7 +45,16 @@ header {
         justify-content: center;
 
         a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
             box-shadow: unset;
+
+            img {
+                width: auto;
+                height: 2rem;
+                object-fit: contain;
+            }
         }
 
         div {

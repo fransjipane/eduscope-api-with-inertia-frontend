@@ -20,8 +20,8 @@ defineEmits(['close'])
                         <LeftArrow />
                     </button>
                 </div>
+                <h2>Rubrieken</h2>
                 <ul>
-                    <h2>Rubrieken</h2>
                     <li>
                         <Link href="/" @click="$emit('close')" :class="{ 'active': $page.url === '/' }">
                         Toon alles
