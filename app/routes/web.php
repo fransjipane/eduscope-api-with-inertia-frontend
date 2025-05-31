@@ -3,11 +3,14 @@
 use App\Http\Controllers\ApiAuthController;
 use App\Models\Category;
 use App\Models\Newsitem;
+use App\Models\Subscriber;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
 Route::get('/', function () {
@@ -28,12 +31,42 @@ Route::get('/{id}', function ($id) {
         'categories' => $categories,
         'newsitem' => $newsitem,
     ]);
-})->whereNumber('id');
+})->whereNumber('id')->name('home');
 
-Route::get('/rubriek/{id}', function () {
+Route::get('/nieuwsbrief', function () {
     $categories = Category::all();
 
-    return Inertia::render('Home', ['categories' => $categories]);
+    return Inertia::render('Newsletter', [
+        'categories' => $categories,
+    ]);
+})->name('newsletter');
+
+Route::post('/nieuwsbrief', function (Request $request) {
+    $validator = Validator::make(
+        $request->all(),
+        [
+            'email' => 'required|email|unique:subscribers,email',
+        ],
+        [
+            'required' => 'E-mail is verplicht en werd niet ingevuld.',
+            'email' =>  'Het ingevulde e-mailadres is geen geldige e-mail.',
+            'unqiue' => 'Dit e-mailadres is al ingeschreven.'
+        ]
+    );
+
+    Subscriber::create($validator->validated());
+
+    return to_route('newsletter')->with('success', 'Je inschrijving is bevestigd. Check je mailbox!');
+});
+
+Route::get('/rubriek/{id}', function ($id) {
+    $categories = Category::all();
+    $newsitems = Newsitem::with('sections')->where('category_id', '=', $id)->orderBy('updated_at', 'desc')->get();
+
+    return Inertia::render('Home', [
+        'categories' => $categories,
+        'newsitems' => $newsitems,
+    ]);
 })->whereNumber('id');
 
 

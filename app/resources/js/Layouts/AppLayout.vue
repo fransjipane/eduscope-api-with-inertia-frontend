@@ -23,6 +23,10 @@ defineProps({
 </template>
 
 <style lang="scss" scoped>
+.main-content {
+    min-height: 100%;
+}
+
 @media (min-width: 50rem) {
     main {
         display: grid;
