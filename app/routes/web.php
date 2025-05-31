@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -17,9 +18,14 @@ Route::get('/', function () {
     $categories = Category::all();
     $newsitems = Newsitem::with('sections')->orderBy('updated_at', 'desc')->get();
 
+    $featuredNewsItem = Cache::remember('featured_news_item', now()->addHours(6), function () {
+        return NewsItem::inRandomOrder()->first();
+    });
+
     return Inertia::render('Home', [
         'categories' => $categories,
-        'newsitems' => $newsitems
+        'newsitems' => $newsitems,
+        'featured_newsitem' => $featuredNewsItem
     ]);
 });
 
@@ -35,9 +41,11 @@ Route::get('/{id}', function ($id) {
 
 Route::get('/nieuwsbrief', function () {
     $categories = Category::all();
+    $subscribers = Subscriber::all()->count();
 
     return Inertia::render('Newsletter', [
         'categories' => $categories,
+        'subscribers' => $subscribers
     ]);
 })->name('newsletter');
 

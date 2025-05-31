@@ -72,7 +72,7 @@ header {
     }
 }
 
-@media (min-width: 50rem) {
+@media (min-width: 60rem) {
     header .menu-button {
         display: none;
     }

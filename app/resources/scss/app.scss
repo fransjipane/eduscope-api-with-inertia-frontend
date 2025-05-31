@@ -156,6 +156,6 @@ figure>img {
 
 @media (min-width: 80rem) {
     .container {
-        max-width: clamp(60rem, 60vw, 120rem);
+        max-width: clamp(60rem, 75vw, 100rem);
     }
 }

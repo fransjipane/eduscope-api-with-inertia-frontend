@@ -98,7 +98,7 @@ defineEmits(['close'])
     }
 }
 
-@media (min-width: 50rem) {
+@media (min-width: 60rem) {
     .sidebar {
         display: block !important;
         position: static;

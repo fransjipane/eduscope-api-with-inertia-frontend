@@ -27,7 +27,7 @@ defineProps({
     min-height: 100%;
 }
 
-@media (min-width: 50rem) {
+@media (min-width: 60rem) {
     main {
         display: grid;
         grid-template-columns: 15rem 1fr;

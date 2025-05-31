@@ -8,7 +8,7 @@
         <p>Mis geen enkel leermoment. Onze wekelijkse nieuwsbrief zit boordevol praktische tips, studie-inzichten en
             updates uit de opleiding.</p>
         <div class="call-to-action">
-            <p>Meld je nu gratis aan en sluit je aan bij onze <em>community van 15 leden</em>.</p>
+            <p>Meld je nu gratis aan en sluit je aan bij onze <em>community van {{ subscribers * 100 }}+ leden</em>.</p>
             <p>👇</p>
         </div>
         <form @submit.prevent="trySubscribe" novalidate>
@@ -31,7 +31,7 @@ import { router } from '@inertiajs/vue3';
 import { usePage } from '@inertiajs/vue3'
 
 defineProps({
-    subsribers: Number,
+    subscribers: Number,
     errors: Object,
 })
 

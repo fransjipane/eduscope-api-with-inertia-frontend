@@ -1,12 +1,16 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
 import NewsItem from '../components/molecules/NewsItem.vue';
+import { computed } from 'vue';
+import { useTimeAgo } from '../composables/timeAgo';
+import IconClock from '../components/icons/IconClock.vue'
 
 const props = defineProps({
-    newsitems: Array
+    newsitems: Array,
+    featured_newsitem: Object
 })
 
-console.log(props.newsitems)
+const pulishedAgo = computed(() => useTimeAgo(props.featured_newsitem.updated_at))
 
 </script>
 
@@ -25,15 +29,17 @@ console.log(props.newsitems)
         <article class="featured-item">
             <figure><img
                     src="https://jecrcuniversity.edu.in/wp-content/uploads/2023/02/7-THINGS-TO-MAKE-STUDENTS-LIFE-EASIER-1536x864.jpg.webp"
-                    alt="newsitem.img_alt"></figure>
+                    :alt="featured_newsitem.img_alt"></figure>
             <div class="featured-content">
-                <time datetime="">20 uur geleden</time>
-                <Link href="'/' + newsitem.id">
-                <h3 v-ellipsis="{ length: 70, symbol: '...' }">Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                    Consequuntur, earum.</h3>
-                </Link>
+                <div class="posted">
+                    <IconClock class="clock-icon" />
+                    <time :datetime="featured_newsitem.updated_at">
+                        {{ pulishedAgo }}
+                    </time>
+                </div>
+                <h3>{{ featured_newsitem.title }}</h3>
             </div>
-            <Link class="overlay-link" href="'/' + newsitem.id">
+            <Link class="overlay-link" :href="`/${featured_newsitem.id}`">
             Lees meer
             </Link>
         </article>
@@ -85,18 +91,15 @@ span {
 }
 
 h2 {
-    font-size: clamp(1.5rem, 6vw, 2rem);
+    font-size: clamp(1.5rem, 6vw, 1.7em);
     font-weight: 500;
     margin-bottom: 1.5rem;
-    text-transform: uppercase;
 }
 
 section.featured {
-    max-width: 35rem;
     margin: 1rem auto;
     padding: 2rem;
-    background: #c49393;
-    background: linear-gradient(327deg, rgba(196, 147, 147, 1) 0%, rgba(95, 156, 173, 1) 100%);
+    background: linear-gradient(327deg, rgb(177, 119, 119) 0%, #870303 100%);
     border-radius: 16px;
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.55);
@@ -122,17 +125,22 @@ section.featured {
             width: 100%;
             margin-top: 1.5rem;
 
-            time {
-                color: var(--color-text-white);
-                margin-bottom: .3rem;
+            .posted {
+                order: 1;
+
+
+                time,
+                .clock-icon {
+                    color: var(--color-text-white);
+                }
             }
 
             h3 {
                 line-height: 130%;
                 font-weight: 600;
-                font-size: 1.2rem;
+                font-size: clamp(1.2rem, 2vw, 2.3rem);
                 color: var(--color-text-white);
-                word-break: break-word;
+                order: 2;
             }
         }
     }
@@ -151,6 +159,17 @@ ul {
 }
 
 @media (min-width: 40rem) {
+    section.featured {
+        max-width: 100%;
+        width: 100%;
+        margin: 3rem 0;
+
+        .featured-item {
+            flex-direction: row;
+            gap: 1rem;
+        }
+    }
+
     ul {
         display: grid;
         grid-template-columns: 1fr 1fr;
