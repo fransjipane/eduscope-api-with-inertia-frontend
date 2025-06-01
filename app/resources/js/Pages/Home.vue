@@ -17,9 +17,10 @@ const pulishedAgo = computed(() => useTimeAgo(props.featured_newsitem.updated_at
 
 <template>
 
-    <Head title="Nieuws" />
+    <Head :title="category?.title ?? 'Nieuws'" />
+    <h1 class="visually-hidden">{{ category?.title ?? 'Hoofdinhoud' }}</h1>
     <section class="featured">
-        <h2>In de kijker</h2>
+        <h2 tabindex="-1">In de kijker</h2>
         <article class="featured-item">
             <figure><img
                     src="https://jecrcuniversity.edu.in/wp-content/uploads/2023/02/7-THINGS-TO-MAKE-STUDENTS-LIFE-EASIER-1536x864.jpg.webp"
