@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\ApiAuthController;
+use App\Http\Controllers\NewsitemController;
+use App\Http\Controllers\NewsletterController;
 use App\Models\Category;
 use App\Models\Newsitem;
 use App\Models\Subscriber;
@@ -14,79 +16,19 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
-Route::get('/', function () {
-    $categories = Category::all();
-    $newsitems = Newsitem::with('sections')->orderBy('updated_at', 'desc')->get();
+Route::get('/',  [NewsitemController::class, 'home']);
 
-    $featuredNewsItem = Cache::remember('featured_news_item', now()->addHours(6), function () {
-        return NewsItem::inRandomOrder()->first();
-    });
+Route::get('/{id}', [NewsitemController::class, 'article'])
+    ->whereNumber('id')->name('home');
 
-    return Inertia::render('Home', [
-        'categories' => $categories,
-        'newsitems' => $newsitems,
-        'featured_newsitem' => $featuredNewsItem
-    ]);
-});
+Route::get('/rubriek/{id}', [NewsitemController::class, 'articlesByCategory'])
+    ->whereNumber('id');
 
-Route::get('/{id}', function ($id) {
-    $categories = Category::all();
-    $newsitem = Newsitem::with(['sections', 'writer', 'links'])->findOrFail($id);
-    $otherNewsitems = Newsitem::with(['sections'])
-        /* ->where('category_id', $newsitem->category_id) */
-        ->where('id', '!=', $newsitem->id)
-        ->latest()
-        ->take(3)
-        ->get();
+Route::get('/nieuwsbrief', [NewsletterController::class, 'index'])
+    ->name('newsletter');
 
-    return Inertia::render('Article', [
-        'categories' => $categories,
-        'newsitem' => $newsitem,
-        'other_newsitems' => $otherNewsitems,
-    ]);
-})->whereNumber('id')->name('home');
+Route::post('/nieuwsbrief', [NewsletterController::class, 'store']);
 
-Route::get('/nieuwsbrief', function () {
-    $categories = Category::all();
-    $subscribers = Subscriber::all()->count();
-
-    return Inertia::render('Newsletter', [
-        'categories' => $categories,
-        'subscribers' => $subscribers
-    ]);
-})->name('newsletter');
-
-Route::post('/nieuwsbrief', function (Request $request) {
-    $validator = Validator::make(
-        $request->all(),
-        [
-            'email' => 'required|email|unique:subscribers,email',
-        ],
-        [
-            'required' => 'E-mail is verplicht en werd niet ingevuld.',
-            'email' =>  'Het ingevulde e-mailadres is geen geldige e-mail.',
-            'unqiue' => 'Dit e-mailadres is al ingeschreven.'
-        ]
-    );
-
-    Subscriber::create($validator->validated());
-
-    return to_route('newsletter')->with('success', 'Je inschrijving is bevestigd. Check je mailbox!');
-});
-
-Route::get('/rubriek/{id}', function ($id) {
-    $categories = Category::all();
-    $category = Category::findOrFail($id);
-    $newsitems = Newsitem::with('sections')->where('category_id', '=', $id)->orderBy('updated_at', 'desc')->get();
-    $featuredNewsItem = Cache::get('featured_news_item');
-
-    return Inertia::render('Home', [
-        'categories' => $categories,
-        'newsitems' => $newsitems,
-        'featured_newsitem' => $featuredNewsItem,
-        'category' => $category
-    ]);
-})->whereNumber('id');
 
 
 // API Authentication
