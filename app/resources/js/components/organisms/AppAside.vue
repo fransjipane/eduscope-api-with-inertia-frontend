@@ -1,6 +1,7 @@
 <script setup>
 import LeftArrow from '../icons/LeftArrow.vue';
 import { Link } from '@inertiajs/vue3';
+import IconGreater from '../icons/IconGreater.vue'
 
 const props = defineProps({
     open: Boolean,
@@ -24,13 +25,15 @@ defineEmits(['close'])
                 <ul>
                     <li>
                         <Link href="/" @click="$emit('close')" :class="{ 'active': $page.url === '/' }">
-                        Toon alles
+                        <span>Toon alles</span>
+                        <IconGreater class="nav-icon"></IconGreater>
                         </Link>
                     </li>
                     <li v-for="category in categories" :key="category.id">
                         <Link :href="'/rubriek/' + category.id" @click="$emit('close')"
                             :class="{ 'active': $page.url === '/rubriek/' + category.id }">
-                        {{ category.title }}
+                        <span>{{ category.title }}</span>
+                        <IconGreater class="nav-icon"></IconGreater>
                         </Link>
                     </li>
                 </ul>
@@ -75,16 +78,36 @@ defineEmits(['close'])
         a {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             padding: .75rem 1rem;
-            font-weight: 600;
-            color: var(--color-accent);
             border: 2px solid var(--color-primary);
             border-radius: 0px;
 
+            span {
+                font-weight: 600;
+                color: var(--color-accent);
+            }
+
+            .nav-icon {
+                width: 1.3rem;
+                height: auto;
+                color: var(--color-accent);
+            }
+
             &.active:not(.button) {
-                color: var(--color-background);
                 border-color: var(--color-accent);
                 background-color: var(--color-accent);
+
+                span {
+                    color: var(--color-background);
+                }
+
+
+                .nav-icon {
+                    width: 1.3rem;
+                    height: auto;
+                    color: var(--color-background);
+                }
 
                 &:hover {
                     background-color: var(--color-accent-focus);
@@ -107,6 +130,10 @@ defineEmits(['close'])
         .close {
             display: none;
         }
+    }
+
+    .backdrop {
+        display: none;
     }
 }
 
