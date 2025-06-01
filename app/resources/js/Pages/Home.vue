@@ -83,7 +83,7 @@ span {
     h1 {
         display: flex;
         flex-direction: column;
-        font-size: clamp(1.7rem, 5vw, 2.1rem);
+        font-size: clamp(1.7rem, 5vw, 2.3rem);
     }
 
     img {
@@ -94,9 +94,10 @@ span {
 
 h2,
 h1 {
-    font-size: clamp(1.5rem, 6vw, 1.7em);
-    font-weight: 500;
+    font-size: clamp(1.5rem, 6vw, 1.7rem);
+    font-weight: 600;
     margin-bottom: 1.5rem;
+    text-transform: uppercase;
 }
 
 section.featured {
