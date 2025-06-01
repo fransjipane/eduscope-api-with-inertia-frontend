@@ -28,20 +28,11 @@ defineProps({
     min-height: 100%;
 }
 
-main {
-    position: relative;
-}
-
 @media (min-width: 60rem) {
     main {
         display: grid;
         grid-template-columns: 15rem 1fr;
         gap: 0;
-    }
-
-    .main-content {
-        min-width: 100%;
-        padding: 1rem 0 0 1rem;
     }
 }
 </style>
