@@ -18,13 +18,6 @@ const pulishedAgo = computed(() => useTimeAgo(props.featured_newsitem.updated_at
 <template>
 
     <Head title="Nieuws" />
-    <section class="heading">
-        <h1>Welkom op <span class="visually-hidden">Eduscope!</span></h1>
-        <img src="../../img/eduscope.png" alt="Eduscope logo">
-        <p>Hier lees je waar we mee bezig zijn: actuele ontwikkelingen, inspirerende projecten, scherpe opinies en
-            verhalen
-            die er toe doen. Een plek voor wie wil weten, denken, delen. </p>
-    </section>
     <section class="featured">
         <h2>In de kijker</h2>
         <article class="featured-item">
@@ -58,7 +51,7 @@ span {
     font-weight: 300;
 }
 
-.heading {
+/* .heading {
     padding: 2.5rem 0;
     text-align: center;
     margin: 0 auto;
@@ -74,7 +67,7 @@ span {
         max-width: 20rem;
         height: auto;
     }
-}
+} */
 
 h2,
 h1 {
@@ -85,7 +78,7 @@ h1 {
 }
 
 section.featured {
-    margin: 1rem auto;
+    margin: 0rem auto;
     padding: 2rem;
     background: linear-gradient(327deg, rgb(177, 119, 119) 0%, #870303 100%);
     border-radius: 16px;
@@ -150,7 +143,7 @@ ul {
     section.featured {
         max-width: 100%;
         width: 100%;
-        margin: 3rem 0;
+        margin: 1rem 0;
 
         .featured-item {
             flex-direction: row;
