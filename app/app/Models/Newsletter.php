@@ -8,6 +8,6 @@ class Newsletter extends Model
 {
     public function newsitems()
     {
-        $this->hasMany(Newsitem::class);
+        return $this->hasMany(Newsitem::class);
     }
 }

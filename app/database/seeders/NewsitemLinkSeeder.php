@@ -20,8 +20,8 @@ class NewsitemLinkSeeder extends Seeder
 
         if ($newsitem && $link) {
             DB::table('newsitem_link')->insert([
-                'newsitems_id' => $newsitem->id,
-                'links_id' => $link->id,
+                'newsitem_id' => $newsitem->id,
+                'link_id' => $link->id,
             ]);
         }
     }
