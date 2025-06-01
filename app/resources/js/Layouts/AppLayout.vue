@@ -2,7 +2,6 @@
 import { ref } from 'vue';
 import AppHeader from '../components/organisms/AppHeader.vue';
 import AppAside from '../components/organisms/AppAside.vue';
-import { defineProps } from 'vue';
 import AppFooter from '../components/organisms/AppFooter.vue';
 
 const isAsideOpen = ref(false)
@@ -29,20 +28,11 @@ defineProps({
     min-height: 100%;
 }
 
-main {
-    position: relative;
-}
-
 @media (min-width: 60rem) {
     main {
         display: grid;
         grid-template-columns: 15rem 1fr;
         gap: 0;
-    }
-
-    .main-content {
-        min-width: 100%;
-        padding: 0 1rem;
     }
 }
 </style>

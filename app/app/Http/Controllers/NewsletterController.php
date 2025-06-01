@@ -42,6 +42,12 @@ class NewsletterController extends Controller
             ]
         );
 
+        // Otherwise will be redirected to custom ErrorPage with 500
+        if ($validator->fails()) {
+            return back()
+                ->withErrors($validator);
+        }
+
         Subscriber::create($validator->validated());
 
         return to_route('newsletter')->with('success', 'Je inschrijving is bevestigd. Check je mailbox!');
