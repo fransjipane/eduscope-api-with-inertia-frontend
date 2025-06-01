@@ -29,6 +29,10 @@ defineProps({
     min-height: 100%;
 }
 
+main {
+    position: relative;
+}
+
 @media (min-width: 60rem) {
     main {
         display: grid;

@@ -2,6 +2,7 @@
 import LeftArrow from '../icons/LeftArrow.vue';
 import { Link } from '@inertiajs/vue3';
 import IconGreater from '../icons/IconGreater.vue'
+import IconLink from '../icons/IconLink.vue';
 
 const props = defineProps({
     open: Boolean,
@@ -37,6 +38,9 @@ defineEmits(['close'])
                         </Link>
                     </li>
                 </ul>
+                <a href="https://odisee.be" target="_blank" class="odisee button"><span>Ga naar Odisee</span>
+                    <IconLink class="link" />
+                </a>
             </nav>
         </aside>
     </Transition>
@@ -58,6 +62,7 @@ defineEmits(['close'])
     right: 0;
     background-color: var(--color-background);
     padding: var(--container-padding);
+    border-right: var(--border-grey-thin);
 
     h2 {
         color: var(--color-text-black);
@@ -65,7 +70,21 @@ defineEmits(['close'])
         font-weight: 600;
         padding: .5rem 0;
         margin-bottom: .5rem;
-        border-bottom: var(--border-grey-thin);
+    }
+
+    .odisee {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        margin-top: 2rem;
+        padding: 1rem;
+        box-shadow: unset;
+
+        .link {
+            width: 1.2rem;
+            height: auto;
+        }
+
     }
 
     .close {
