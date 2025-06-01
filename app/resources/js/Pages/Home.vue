@@ -1,6 +1,5 @@
 <script setup>
 import { Link } from '@inertiajs/vue3';
-import NewsItem from '../components/molecules/NewsItem.vue';
 import { computed } from 'vue';
 import { useTimeAgo } from '../composables/timeAgo';
 import IconClock from '../components/icons/IconClock.vue'

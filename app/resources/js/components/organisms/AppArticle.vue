@@ -1,6 +1,6 @@
 <script setup>
 import IconClock from '@/components/icons/IconClock.vue';
-import { computed, defineProps } from 'vue';
+import { computed } from 'vue';
 import { useTimeAgo } from '../../composables/timeAgo';
 
 
@@ -21,8 +21,7 @@ const publishedAgo = computed(() => useTimeAgo(props.newsitem.created_at));
                 <div class="author"><span class="author-label">{{ newsitem.writer.first_name + " " +
                     newsitem.writer.last_name }}</span></div>
                 <div class="posted">
-                    <IconClock class="clock-icon" /><time ::datetime="newsitem.updated_at">{{ publishedAgo
-                    }}</time>
+                    <IconClock class="clock-icon" /><time ::datetime="newsitem.updated_at">{{ publishedAgo }}</time>
                 </div>
             </div>
             <figure>
