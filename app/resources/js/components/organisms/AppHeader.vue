@@ -37,6 +37,10 @@ defineEmits(['toggle-menu'])
 <style lang="scss" scoped>
 header {
     border-bottom: var(--border-grey-thin);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background-color: var(--color-background);
 
     .header-container {
         display: flex;

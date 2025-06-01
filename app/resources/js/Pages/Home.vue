@@ -7,7 +7,8 @@ import IconClock from '../components/icons/IconClock.vue'
 
 const props = defineProps({
     newsitems: Array,
-    featured_newsitem: Object
+    featured_newsitem: Object,
+    category: Object,
 })
 
 const pulishedAgo = computed(() => useTimeAgo(props.featured_newsitem.updated_at))
@@ -45,7 +46,8 @@ const pulishedAgo = computed(() => useTimeAgo(props.featured_newsitem.updated_at
         </article>
     </section>
     <section class="recent">
-        <h2>Zojuist binnen</h2>
+        <h2 v-if="category">{{ category.title }}</h2>
+        <h2 v-else>Zojuist binnen</h2>
         <ul v-if="newsitems.length >= 1">
             <NewsItem v-for="newsitem in newsitems" :key="newsitem.id" :newsitem="newsitem">
             </NewsItem>
@@ -90,7 +92,8 @@ span {
     }
 }
 
-h2 {
+h2,
+h1 {
     font-size: clamp(1.5rem, 6vw, 1.7em);
     font-weight: 500;
     margin-bottom: 1.5rem;

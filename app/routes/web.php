@@ -69,11 +69,15 @@ Route::post('/nieuwsbrief', function (Request $request) {
 
 Route::get('/rubriek/{id}', function ($id) {
     $categories = Category::all();
+    $category = Category::findOrFail($id);
     $newsitems = Newsitem::with('sections')->where('category_id', '=', $id)->orderBy('updated_at', 'desc')->get();
+    $featuredNewsItem = Cache::get('featured_news_item');
 
     return Inertia::render('Home', [
         'categories' => $categories,
         'newsitems' => $newsitems,
+        'featured_newsitem' => $featuredNewsItem,
+        'category' => $category
     ]);
 })->whereNumber('id');
 
