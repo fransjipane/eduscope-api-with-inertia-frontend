@@ -31,11 +31,18 @@ Route::get('/', function () {
 
 Route::get('/{id}', function ($id) {
     $categories = Category::all();
-    $newsitem = Newsitem::with(['sections', 'writer'])->findOrFail($id);
+    $newsitem = Newsitem::with(['sections', 'writer', 'links'])->findOrFail($id);
+    $otherNewsitems = Newsitem::with(['sections'])
+        /* ->where('category_id', $newsitem->category_id) */
+        ->where('id', '!=', $newsitem->id)
+        ->latest()
+        ->take(3)
+        ->get();
 
     return Inertia::render('Article', [
         'categories' => $categories,
         'newsitem' => $newsitem,
+        'other_newsitems' => $otherNewsitems,
     ]);
 })->whereNumber('id')->name('home');
 

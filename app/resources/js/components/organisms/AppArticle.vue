@@ -15,23 +15,32 @@ const publishedAgo = computed(() => useTimeAgo(props.newsitem.created_at));
 
 <template>
     <article>
-        <h1>{{ newsitem.title }}</h1>
-        <div class="info">
-            <div class="author"><span class="author-label">{{ newsitem.writer.first_name + " " +
-                newsitem.writer.last_name }}</span></div>
-            <div class="posted">
-                <IconClock class="clock-icon" /><time ::datetime="newsitem.updated_at">{{ publishedAgo
-                }}</time>
+        <div class="content">
+            <h1>{{ newsitem.title }}</h1>
+            <div class="info">
+                <div class="author"><span class="author-label">{{ newsitem.writer.first_name + " " +
+                    newsitem.writer.last_name }}</span></div>
+                <div class="posted">
+                    <IconClock class="clock-icon" /><time ::datetime="newsitem.updated_at">{{ publishedAgo
+                    }}</time>
+                </div>
             </div>
+            <figure>
+                <img src="https://images.pexels.com/photos/1106468/pexels-photo-1106468.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+                    :alt="newsitem.img_alt">
+            </figure>
+            <p v-for="section in newsitem.sections" :key="section.order">
+                {{ section.text }}
+            </p>
         </div>
-        <!-- Maybe opening image -->
-        <figure>
-            <img src="https://images.pexels.com/photos/1106468/pexels-photo-1106468.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                :alt="newsitem.img_alt">
-        </figure>
-        <p v-for="section in newsitem.sections" :key="section.order">
-            {{ section.text }}
-        </p>
+        <div class="relevant-links">
+            <h2>Relevante links</h2>
+            <ul class="links">
+                <li v-for="link in newsitem.links" :key="link.url">
+                    <a :href="link.url" target="_blank">{{ link.text }}</a>
+                </li>
+            </ul>
+        </div>
     </article>
 </template>
 
@@ -75,22 +84,60 @@ p {
 }
 
 article {
-    width: 100%;
     padding: 1rem 0;
-    margin-bottom: 1rem;
-    border-bottom: var(--border-grey-thin);
-    display: flex;
-    flex-direction: column;
+
+    .content {
+        width: 100%;
+        margin-bottom: 1rem;
+        border-bottom: var(--border-grey-thin);
+        display: flex;
+        flex-direction: column;
+        padding-bottom: 1rem;
 
 
-    .info {
-        margin: .5rem 0;
-        order: 3;
+        .info {
+            margin: .5rem 0;
+            order: 3;
 
-        .author-label {
-            font-weight: 500;
-            color: var(--color-primary);
+            .author-label {
+                font-weight: 500;
+                color: var(--color-primary);
+            }
         }
+    }
+
+    .relevant-links {
+        order: 4;
+        margin-top: 2rem;
+
+        h2 {
+            text-transform: uppercase;
+            font-size: clamp(1.1rem, 4vw, 1.2rem);
+        }
+
+        ul {
+            list-style-type: disc;
+            padding: .5rem 0 .5rem 1.5rem;
+        }
+    }
+}
+
+@media (min-width: 40rem) {
+
+    article {
+        display: grid;
+        grid-template-columns: 1fr 15rem;
+
+        .relevant-links {
+            margin: 0 2rem;
+        }
+    }
+
+    img,
+    figure {
+        width: 100%;
+        height: 100%;
+        margin-left: unset;
     }
 }
 

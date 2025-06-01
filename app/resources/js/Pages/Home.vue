@@ -4,6 +4,7 @@ import NewsItem from '../components/molecules/NewsItem.vue';
 import { computed } from 'vue';
 import { useTimeAgo } from '../composables/timeAgo';
 import IconClock from '../components/icons/IconClock.vue'
+import NewsList from '../components/organisms/NewsList.vue';
 
 const props = defineProps({
     newsitems: Array,
@@ -45,23 +46,7 @@ const pulishedAgo = computed(() => useTimeAgo(props.featured_newsitem.updated_at
             </Link>
         </article>
     </section>
-    <section class="recent">
-        <h2 v-if="category">{{ category.title }}</h2>
-        <h2 v-else>Zojuist binnen</h2>
-        <ul v-if="newsitems.length >= 1">
-            <NewsItem v-for="newsitem in newsitems" :key="newsitem.id" :newsitem="newsitem">
-            </NewsItem>
-            <NewsItem v-for="newsitem in newsitems" :key="newsitem.id" :newsitem="newsitem">
-            </NewsItem>
-            <NewsItem v-for="newsitem in newsitems" :key="newsitem.id" :newsitem="newsitem">
-            </NewsItem>
-            <NewsItem v-for="newsitem in newsitems" :key="newsitem.id" :newsitem="newsitem">
-            </NewsItem>
-            <NewsItem v-for="newsitem in newsitems" :key="newsitem.id" :newsitem="newsitem">
-            </NewsItem>
-        </ul>
-        <span v-else>Er is nog niets gepubliceerd, kom later nog eens terug</span>
-    </section>
+    <NewsList class="recent" :title="'Zojuist binnen'" :category="category" :newsitems="newsitems"></NewsList>
 </template>
 
 <style lang="scss" scoped>
