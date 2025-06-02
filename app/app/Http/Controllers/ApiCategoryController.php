@@ -12,7 +12,7 @@ class ApiCategoryController extends Controller
 {
     public function getCategories()
     {
-        $categories = Category::orderBy('title', 'asc')->get();
+        $categories = Category::orderBy('weight', 'desc')->get();
 
         return CategoryResource::collection($categories);
     }

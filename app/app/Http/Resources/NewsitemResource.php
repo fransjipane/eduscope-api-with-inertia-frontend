@@ -20,6 +20,7 @@ class NewsitemResource extends JsonResource
             'status' => $this->status,
             'sections' => SectionResource::collection($this->whenLoaded('sections')),
             'links' => LinkResource::collection($this->whenLoaded('links')),
+            'writer' => new UserResource($this->whenLoaded('writer')),
             'image_url' => $this->image_url,
             'image_alt' => $this->image_alt,
             'admin_comment' => $this->admin_comment,

@@ -14,25 +14,27 @@ class ApiNewsitemController extends Controller
     public function getNewsitemsByUser()
     {
         $user = Auth::user();
-        return NewsitemResource::collection(Newsitem::where('writer_id', $user->id)->with('sections', 'links')->get());
+        return NewsitemResource::collection(Newsitem::where('writer_id', $user->id)
+            ->whereIn('status', ['DRAFT', 'DECLINED'])
+            ->with('sections', 'links')
+            ->get());
     }
     public function getNewsitemById($id)
     {
         $user = Auth::user();
 
-        $newsitem = Newsitem::where('id', $id)
+        $newsitem = Newsitem::with(['sections', 'links', 'writer'])
             ->where('writer_id', $user->id)
-            ->with('sections', 'links')
-            ->firstOrFail();
+            ->findOrFail($id);
 
         return new NewsitemResource($newsitem);
     }
     public function addNewsitem(Request $request)
     {
         $request->validate([
-            'title' => 'required|string|max:125|unique:categories,title',
+            'title' => 'required|string|max:125',
             'category_id' => 'required|exists:categories,id',
-            'image_url' => 'nullable|url|max:255',
+            'image_url' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
             'image_alt' => 'string|max:150',
             'sections' => 'required|array',
             'sections.*.order' => 'required|integer|min:0',
@@ -44,11 +46,21 @@ class ApiNewsitemController extends Controller
 
         $user = Auth::user();
 
+        if ($request->hasFile('image_url')) {
+            $image = $request->file('image_url');
+
+            $hashedName = $image->hashName();
+
+            $image->storeAs('', $hashedName, 'public');
+
+            $image = $hashedName;
+        }
+
         $newsitem = Newsitem::create([
             'title' => $request->title,
             'category_id' => $request->category_id,
             'writer_id' => $user->id,
-            'image_url' => $request->image_url,
+            'image_url' => $image ?? null,
             'image_alt' => $request->image_alt,
         ]);
 
