@@ -45,7 +45,7 @@ defineEmits(['close'])
         </aside>
     </Transition>
     <Transition name="fade">
-        <span v-if="open" class="backdrop"></span>
+        <span v-if="open" @click="$emit('close')" class="backdrop"></span>
     </Transition>
 </template>
 

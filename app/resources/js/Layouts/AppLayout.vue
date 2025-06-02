@@ -2,7 +2,6 @@
 import { ref } from 'vue';
 import AppHeader from '../components/organisms/AppHeader.vue';
 import AppAside from '../components/organisms/AppAside.vue';
-import { defineProps } from 'vue';
 import AppFooter from '../components/organisms/AppFooter.vue';
 
 const isAsideOpen = ref(false)
@@ -15,7 +14,7 @@ defineProps({
 
 <template>
     <AppHeader @toggle-menu="isAsideOpen = !isAsideOpen" :menu-open="isAsideOpen" />
-    <main class="container">
+    <main id="main" class="container">
         <AppAside :categories="categories" :open="isAsideOpen" @close="isAsideOpen = false"></AppAside>
         <div class="main-content">
             <slot></slot>
@@ -29,10 +28,6 @@ defineProps({
     min-height: 100%;
 }
 
-main {
-    position: relative;
-}
-
 @media (min-width: 60rem) {
     main {
         display: grid;
@@ -41,8 +36,7 @@ main {
     }
 
     .main-content {
-        min-width: 100%;
-        padding: 0 1rem;
+        padding-left: 1rem;
     }
 }
 </style>

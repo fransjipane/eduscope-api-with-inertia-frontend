@@ -24,14 +24,21 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
-            if (in_array($response->getStatusCode(), [500, 503, 404, 403])) {
-                return Inertia::render('ErrorPage', ['status' => $response->getStatusCode(), 'categories' => Category::all()])
-                    ->toResponse($request)
-                    ->setStatusCode($response->getStatusCode());
-            } elseif ($response->getStatusCode() === 419) {
-                return back()->with([
-                    'message' => 'The page expired, please try again.',
-                ]);
+            if (!$request->expectsJson()) {
+                if (in_array($response->getStatusCode(), [500, 503, 404, 403])) {
+                    return Inertia::render('ErrorPage', [
+                        'status' => $response->getStatusCode(),
+                        'categories' => Category::all(),
+                    ])
+                        ->toResponse($request)
+                        ->setStatusCode($response->getStatusCode());
+                }
+
+                if ($response->getStatusCode() === 419) {
+                    return back()->with([
+                        'message' => 'De pagina is verlopen, probeer het opnieuw.',
+                    ]);
+                }
             }
 
             return $response;
