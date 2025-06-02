@@ -9,10 +9,6 @@ use Illuminate\Support\Facades\Route;
 
 // TODO: Policies (can: ...)
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:sanctum');
-
 Route::get('/categories', [ApiCategoryController::class, 'getCategories']);
 Route::get('/categories/{id}', [ApiCategoryController::class, 'getNewsitemsByCategory'])
     ->whereNumber('id');
@@ -23,6 +19,10 @@ Route::delete('/categories/{id}', [ApiCategoryController::class, 'deleteCategory
     ->whereNumber('id');
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
+
     Route::get('/newsitems', [ApiNewsitemController::class, 'getNewsitemsByUser']);
     Route::get('/newsitems/{id}', [ApiNewsitemController::class, 'getNewsitemById'])
         ->whereNumber('id');
