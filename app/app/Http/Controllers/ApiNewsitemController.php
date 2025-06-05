@@ -105,7 +105,7 @@ class ApiNewsitemController extends Controller
 
         return ['message' => 'The newsitem has been updated'];
     }
-    public function deleteNewsitemy($id)
+    public function deleteNewsitem($id)
     {
         $newsitem = Newsitem::findOrFail($id);
 

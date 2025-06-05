@@ -3,7 +3,6 @@
 use App\Http\Controllers\ApiCategoryController;
 use App\Http\Controllers\ApiNewsitemController;
 use App\Http\Controllers\ApiUserController;
-use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -29,15 +28,13 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/newsitems', [ApiNewsitemController::class, 'addNewsitem']);
     Route::patch('/newsitems/{id}', [ApiNewsitemController::class, 'updateNewsitem'])
         ->whereNumber('id');
-    Route::delete('/newsitems/{id}', [ApiNewsitemController::class, 'deleteNewsitemy'])
+    Route::delete('/newsitems/{id}', [ApiNewsitemController::class, 'deleteNewsitem'])
         ->whereNumber('id');
 });
 
 Route::get('/writers', [ApiUserController::class, 'getWriters']);
 Route::get('/admins', [ApiUserController::class, 'getAdmins']);
 Route::patch('/writers/{id}', [ApiUserController::class, 'promoteWriter'])
-    ->whereNumber('id');
-Route::patch('/admins/{id}', [ApiUserController::class, 'demoteAdmin'])
     ->whereNumber('id');
 
 Route::post('/writers/invite', [ApiUserController::class, 'inviteWriter']);
@@ -48,3 +45,4 @@ Route::post('/writers/invite', [ApiUserController::class, 'inviteWriter']);
 // TODO: GET /newsletters
 // TODO: PATCH /newsletters
 // TODO: GET /newsletters/id
+

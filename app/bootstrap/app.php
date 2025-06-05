@@ -24,6 +24,10 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->respond(function (Response $response, Throwable $exception, Request $request) {
+            if ($request->is('api/*')) {
+                return $response;
+            }
+
             if (!$request->expectsJson()) {
                 if (in_array($response->getStatusCode(), [500, 503, 404, 403])) {
                     return Inertia::render('ErrorPage', [
