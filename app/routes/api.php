@@ -32,7 +32,6 @@ Route::middleware('auth:sanctum')->group(function () {
         ->whereNumber('id');
     Route::delete('/newsitems/{id}', [ApiNewsitemController::class, 'deleteNewsitem'])
         ->whereNumber('id');
-    // TODO: Edit newsitems
 
     Route::get('/newsletters', [ApiNewsletterController::class, 'getNewsletters']);
     Route::get('/newsletters/{id}', [ApiNewsletterController::class, 'sendPreview'])->whereNumber('id');

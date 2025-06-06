@@ -99,8 +99,17 @@ class ApiNewsitemController extends Controller
         }
 
         if ($request->filled('links')) {
-            $newsitem->links()->delete();
-            $newsitem->links()->createMany($request->links);
+            $newsitem->links()->detach();
+
+            foreach ($request->links as $linkData) {
+                $link = Link::firstOrCreate([
+                    'url' => $linkData['url']
+                ], [
+                    'text' => $linkData['text']
+                ]);
+
+                $newsitem->links()->attach($link->id);
+            }
         }
 
         return ['message' => 'The newsitem has been updated'];
