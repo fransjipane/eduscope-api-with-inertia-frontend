@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('subscribers', function (Blueprint $table) {
             $table->string('email')->unique()->primary(true);
+            $table->string('token')->unique();
             $table->timestamps();
         });
     }

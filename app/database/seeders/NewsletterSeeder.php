@@ -19,7 +19,7 @@ class NewsletterSeeder extends Seeder
         ]);
 
         Newsletter::create([
-            'status' => 'PUBLISHED',
+            'status' => 'READY',
             'send_at' => now()->addDays(7),
         ]);
     }

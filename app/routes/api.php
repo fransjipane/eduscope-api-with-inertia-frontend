@@ -45,4 +45,5 @@ Route::post('/writers/invite', [ApiUserController::class, 'inviteWriter']);
 // TODO: GET /newsletters
 // TODO: PATCH /newsletters
 // TODO: GET /newsletters/id
+// TODO: GET /newsletters/id/preview
 

@@ -29,7 +29,6 @@ class DatabaseSeeder extends Seeder
             NewsletterSeeder::class,
             NewsitemSeeder::class,
             LinkSeeder::class,
-            SubscriberSeeder::class,
             NewsitemLinkSeeder::class,
         ]);
     }
