@@ -7,6 +7,7 @@ use App\Models\Newsitem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class NewsitemController extends Controller
@@ -29,7 +30,7 @@ class NewsitemController extends Controller
         return Inertia::render('Home', [
             'categories' => $this->categories,
             'newsitems' => $newsitems,
-            'featured_newsitem' => $featuredNewsItem
+            'featured_newsitem' => $featuredNewsItem,
         ]);
     }
 

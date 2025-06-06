@@ -23,8 +23,8 @@ const pulishedAgo = computed(() => useTimeAgo(props.featured_newsitem.updated_at
         <h2 tabindex="-1">In de kijker</h2>
         <article class="featured-item">
             <figure><img
-                    src="https://jecrcuniversity.edu.in/wp-content/uploads/2023/02/7-THINGS-TO-MAKE-STUDENTS-LIFE-EASIER-1536x864.jpg.webp"
-                    :alt="featured_newsitem.img_alt"></figure>
+                    :src="featured_newsitem.storage_url"
+                    :alt="featured_newsitem.image_alt"></figure>
             <div class="featured-content">
                 <div class="posted">
                     <IconClock class="clock-icon" />
