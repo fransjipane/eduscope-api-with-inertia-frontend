@@ -1,9 +1,9 @@
-<section class="featured">
-    <h2 tabindex="-1">In de kijker</h2>
+<section class="featured-section">
+    <h2 class="featured-title">In de kijker</h2>
     <article class="featured-item">
-        <figure><img
-                src="{{$featured_newsitem->img_ur}}"
-                alt="{{$featured_newsitem->img_alt}}"></figure>
+        <figure><img class="newsitem-image"
+                src="{{ asset('storage/' . $featured_newsitem->image_url) }}"
+                alt="{{$featured_newsitem->image_alt}}"></figure>
         <div class="featured-content">
             <div class="posted">
                 <time datetime="{{ $featured_newsitem->updated_at }}">

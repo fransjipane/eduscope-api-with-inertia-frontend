@@ -1,6 +1,6 @@
 <li>
-    <div class="content">
-        <h3>{{ $newsitem->title }}</h3>
+    <div class="newsitem-content">
+        <h3 class="newsitem-title">{{ $newsitem->title }}</h3>
         <div class="posted">
             <time datetime="{{ $newsitem->updated_at }}">
                 {{ \Carbon\Carbon::parse($newsitem->updated_at)->locale('nl')->isoFormat('D MMMM YYYY') }}
@@ -13,7 +13,7 @@
         @endforeach
     </div>
     <figure>
-        <img src="{{ $newsitem->img_url }}"
-             alt="{{ $newsitem->img_alt }}">
+        <img class="newsitem-image" src="{{ asset('storage/' . $featured_newsitem->image_url) }}"
+             alt="{{ $newsitem->image_alt }}">
     </figure>
 </li>

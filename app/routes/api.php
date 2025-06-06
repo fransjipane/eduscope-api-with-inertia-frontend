@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ApiCategoryController;
 use App\Http\Controllers\ApiNewsitemController;
+use App\Http\Controllers\ApiNewsletterController;
 use App\Http\Controllers\ApiUserController;
 use App\Mail\Newsletter;
 use Illuminate\Http\Request;
@@ -31,6 +32,12 @@ Route::middleware('auth:sanctum')->group(function () {
         ->whereNumber('id');
     Route::delete('/newsitems/{id}', [ApiNewsitemController::class, 'deleteNewsitem'])
         ->whereNumber('id');
+    // TODO: Edit newsitems
+
+    Route::get('/newsletters', [ApiNewsletterController::class, 'getNewsletters']);
+    Route::get('/newsletters/{id}', [ApiNewsletterController::class, 'sendPreview'])->whereNumber('id');
+    Route::post('/newsletters', [ApiNewsletterController::class, 'createNewsletter']);
+    Route::patch('/newsletters/{id}', [ApiNewsletterController::class, 'updateNewsletter'])->whereNumber('id');
 });
 
 Route::get('/writers', [ApiUserController::class, 'getWriters']);
@@ -40,11 +47,6 @@ Route::patch('/writers/{id}', [ApiUserController::class, 'promoteWriter'])
 
 Route::post('/writers/invite', [ApiUserController::class, 'inviteWriter']);
 
-// TODO: Edit newsitems
-// TODO: GET /newsletters
-// TODO: PATCH /newsletters
-// TODO: GET /newsletters/id
-// TODO: GET /newsletters/id/preview
 
 Route::get('/mail/{token}', function ($token) {
     $categories = \App\Models\Category::all();

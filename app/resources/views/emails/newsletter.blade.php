@@ -8,8 +8,8 @@
     <link rel="stylesheet" href="{{ base_path('public/css/app.css') }}">
     <link rel="stylesheet" href="{{ base_path('public/css/base.css') }}">
     <link rel="stylesheet" href="{{ base_path('public/css/fonts.css') }}">
-    <link rel="stylesheet" href="{{ base_path('public/css/newsitem.css') }}">
-    <link rel="stylesheet" href="{{ base_path('public/css/featured.css') }}">
+{{--    <link rel="stylesheet" href="{{ base_path('public/css/newsitem.css') }}">--}}
+{{--    <link rel="stylesheet" href="{{ base_path('public/css/featured.css') }}">--}}
 {{--    <link rel="stylesheet" href="{{ asset('css/app.css') }}">--}}
 {{--    <link rel="stylesheet" href="{{ asset('css/base.css') }}">--}}
 {{--    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">--}}
@@ -31,7 +31,10 @@
             </ul>
         @endif
     @endforeach
-    <a  href="{{url('/uitschrijven/' . $token)}}">Uitschrijven</a>
+
+    <footer>
+        <a  href="{{url('/uitschrijven/' . $token)}}">Uitschrijven</a>
+    </footer>
 </section>
 </body>
 </html>
