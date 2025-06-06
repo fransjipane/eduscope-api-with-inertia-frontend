@@ -3,11 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\UserResource;
+use App\Mail\InviteWriter;
+use App\Models\InvitedWriter;
 use App\Models\Subscriber;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class ApiUserController extends Controller
 {
@@ -35,13 +39,13 @@ class ApiUserController extends Controller
     public function inviteWriter(Request $request): array
     {
         $request->validate([
-            'email' => 'required|email:rfc,dns|unique:subscribers,email',
+            'email' => 'required|email:rfc,dns|unique:invited_writers,email',
         ]);
-        // TODO: Token for registration (DB)
 
-        Subscriber::create(['email' => $request->email]);
+        $token = Str::uuid();
 
-        Mail::to($request->email)->send(new \App\Mail\InviteWriter());
+        InvitedWriter::create(['email' => $request->email, 'token' => $token]);
+        Mail::to($request->email)->send(new \App\Mail\InviteWriter($token));
 
         return ['message' => 'The writer has been invited'];
     }

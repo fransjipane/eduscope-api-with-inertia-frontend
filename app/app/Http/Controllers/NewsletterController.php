@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Subscriber;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 
 class NewsletterController extends Controller
@@ -42,13 +44,19 @@ class NewsletterController extends Controller
             ]
         );
 
-        // Otherwise will be redirected to custom ErrorPage with 500
         if ($validator->fails()) {
             return back()
                 ->withErrors($validator);
         }
 
-        Subscriber::create($validator->validated());
+        $token = Str::uuid();
+
+        // TODO: Send newsletter upon subscribing
+
+        Subscriber::create([
+            'email' => $request->email,
+            'token' => $token
+        ]);
 
         return to_route('newsletter')->with('success', 'Je inschrijving is bevestigd. Check je mailbox!');
     }

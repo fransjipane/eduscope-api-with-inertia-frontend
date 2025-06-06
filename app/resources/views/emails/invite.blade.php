@@ -22,7 +22,7 @@
                 Wil je meer weten of direct aan de slag? Klik dan op onderstaande knop:
             </p>
              <div class="button-container">
-                 <a class="button" href="{{url('/registreer')}}">Aanmelden als redacteur</a>
+                 <a class="button" href="{{url('/registreer/' . $token)}}">Aanmelden als redacteur</a>
              </div>
             <p>
                 Met vriendelijke groet,<br>

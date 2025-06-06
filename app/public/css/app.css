@@ -14,7 +14,7 @@ main {
     width: 100%;
     height: 100%;
     margin: 0 auto;
-    padding: var(--container-padding);
+    padding: 1rem;
 }
 
 .center-container {
@@ -39,18 +39,8 @@ main {
     width: 1px;
 }
 
-.icon {
-    width: 2rem;
-    height: 2rem;
-    color: var(--color-text-black);
-
-    &:hover {
-        cursor: pointer;
-    }
-}
-
 a {
-    color: var(--color-accent);
+    color: #9B0505FF;
     text-decoration: none;
     position: relative;
     z-index: 2;
@@ -80,7 +70,7 @@ button,
     transition: background-color ease-in-out .3s;
 
     &:hover {
-        background-color: var(--color-accent-focus);
+        background-color: #770101FF;
         cursor: pointer;
     }
 }
@@ -94,6 +84,13 @@ figure>img {
     height: 100%;
     object-fit: cover;
     aspect-ratio: 16 / 9;
+}
+
+@media (min-width: 40rem) {
+    ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 

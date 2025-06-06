@@ -15,7 +15,6 @@ return new class extends Migration
             $table->foreignId('newsletter_id')->constrained();
             $table->foreignId('category_id')->constrained();
             $table->primary(['newsletter_id', 'category_id']);
-            $table->timestamps();
         });
     }
 

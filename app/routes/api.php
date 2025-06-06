@@ -3,6 +3,7 @@
 use App\Http\Controllers\ApiCategoryController;
 use App\Http\Controllers\ApiNewsitemController;
 use App\Http\Controllers\ApiUserController;
+use App\Mail\Newsletter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -47,3 +48,28 @@ Route::post('/writers/invite', [ApiUserController::class, 'inviteWriter']);
 // TODO: GET /newsletters/id
 // TODO: GET /newsletters/id/preview
 
+Route::get('/mail', function () {
+    $categories = \App\Models\Category::all();
+    $featuredNewsItem = Cache::remember('featured_news_item', now()->addHours(6), function () {
+        return \App\Models\Newsitem::inRandomOrder()->first();
+    });
+
+    $token = Hash::make(Str::random(15));
+
+    Mail::to('test@example.com')->send(new Newsletter($categories, $featuredNewsItem, $token));
+//    return new Newsletter($categories, $featuredNewsItem, $token);
+}
+);
+
+Route::get('/mail/render', function () {
+    $categories = \App\Models\Category::all();
+    $featuredNewsItem = Cache::remember('featured_news_item', now()->addHours(6), function () {
+        return \App\Models\Newsitem::inRandomOrder()->first();
+    });
+
+    $token = Hash::make(Str::random(15));
+
+//    Mail::to('test@example.com')->send(new Newsletter($categories, $featuredNewsItem, $token));
+    return new Newsletter($categories, $featuredNewsItem, $token);
+}
+);

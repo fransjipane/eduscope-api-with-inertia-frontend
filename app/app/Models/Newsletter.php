@@ -12,6 +12,6 @@ class Newsletter extends Model
     }
 
     public function categories(){
-        return $this->belongsToMany(Category::class);
+        return $this->belongsToMany(Category::class, 'newsletter_category');
     }
 }

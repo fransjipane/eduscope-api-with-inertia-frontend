@@ -1,10 +1,13 @@
 <script setup>
 
+import ErrorLabel from "../atoms/ErrorLabel.vue";
+
 defineProps({
     id: String,
     label: String,
     type: String,
-    required: Boolean
+    required: Boolean,
+    error: ''
 })
 
 const model = defineModel()
@@ -14,6 +17,7 @@ const model = defineModel()
     <div class="input">
         <label :for="id">
             <span class="field-label">{{ label }}</span>
+            <ErrorLabel v-if="error">{{error}}</ErrorLabel>
         </label>
         <input v-model="model" :type="type" :id="id" :required="required">
     </div>

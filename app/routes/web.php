@@ -3,6 +3,7 @@
 use App\Http\Controllers\ApiAuthController;
 use App\Http\Controllers\NewsitemController;
 use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\UserController;
 use App\Models\Category;
 use App\Models\Newsitem;
 use App\Models\Subscriber;
@@ -29,7 +30,8 @@ Route::get('/nieuwsbrief', [NewsletterController::class, 'index'])
 
 Route::post('/nieuwsbrief', [NewsletterController::class, 'store']);
 
-
+Route::get('/registreer/{token}', [UserController::class, 'index'])->name('register');
+Route::post('/registreer/{token}', [UserController::class, 'store']);
 
 // API Authentication
 Route::post('/api/login', [ApiAuthController::class, 'login']);
