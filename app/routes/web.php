@@ -37,5 +37,3 @@ Route::post('/registreer/{token}', [UserController::class, 'store']);
 // API Authentication
 Route::post('/api/login', [ApiAuthController::class, 'login']);
 Route::post('/api/logout', [ApiAuthController::class, 'logout']);
-
-// TODO: /uitschrijven/{token}

@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Newsitem;
+use App\Models\Newsletter;
 use App\Models\Subscriber;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -51,8 +55,12 @@ class NewsletterController extends Controller
         }
 
         $token = Str::uuid();
+        $newsletter = Newsletter::where('status', 'READY')->orderBy('send_at','desc')->first();
+        $featured_newsitem = Cache::remember('featured_news_item', now()->addHours(6), function () {
+            return NewsItem::inRandomOrder()->first();
+        });
 
-        // TODO: Send newsletter upon subscribing
+        Mail::to($request->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featured_newsitem, $token));
 
         Subscriber::create([
             'email' => $request->email,
