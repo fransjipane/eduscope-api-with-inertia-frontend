@@ -5,12 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Newsitem;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 use Inertia\Inertia;
 
 class NewsitemController extends Controller
 {
-    private $categories;
+    private Collection $categories;
 
     public function __construct()
     {
@@ -19,7 +20,6 @@ class NewsitemController extends Controller
 
     public function home()
     {
-        $categories = Category::all();
         $newsitems = Newsitem::with('sections')->orderBy('updated_at', 'desc')->get();
 
         $featuredNewsItem = Cache::remember('featured_news_item', now()->addHours(6), function () {
@@ -27,7 +27,7 @@ class NewsitemController extends Controller
         });
 
         return Inertia::render('Home', [
-            'categories' => $categories,
+            'categories' => $this->categories,
             'newsitems' => $newsitems,
             'featured_newsitem' => $featuredNewsItem
         ]);
@@ -45,7 +45,7 @@ class NewsitemController extends Controller
             ->get();
 
         return Inertia::render('Article', [
-            'categories' => $categories,
+            'categories' => $this->categories,
             'newsitem' => $newsitem,
             'other_newsitems' => $otherNewsitems,
         ]);
@@ -59,7 +59,7 @@ class NewsitemController extends Controller
         $featuredNewsItem = Cache::get('featured_news_item');
 
         return Inertia::render('Home', [
-            'categories' => $categories,
+            'categories' => $this->categories,
             'newsitems' => $newsitems,
             'featured_newsitem' => $featuredNewsItem,
             'category' => $category

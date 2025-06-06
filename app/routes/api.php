@@ -39,22 +39,18 @@ Route::patch('/writers/{id}', [ApiUserController::class, 'promoteWriter'])
     ->whereNumber('id');
 
 Route::post('/writers/invite', [ApiUserController::class, 'inviteWriter']);
-// TODO Mailer server to send emails
-// TODO: POST /writers -> store writer as new user
-// TODO: POST /writers/invite -> send invite link to email
 
+// TODO: Edit newsitems
 // TODO: GET /newsletters
 // TODO: PATCH /newsletters
 // TODO: GET /newsletters/id
 // TODO: GET /newsletters/id/preview
 
-Route::get('/mail', function () {
+Route::get('/mail/{token}', function ($token) {
     $categories = \App\Models\Category::all();
     $featuredNewsItem = Cache::remember('featured_news_item', now()->addHours(6), function () {
         return \App\Models\Newsitem::inRandomOrder()->first();
     });
-
-    $token = Hash::make(Str::random(15));
 
     Mail::to('test@example.com')->send(new Newsletter($categories, $featuredNewsItem, $token));
 //    return new Newsletter($categories, $featuredNewsItem, $token);

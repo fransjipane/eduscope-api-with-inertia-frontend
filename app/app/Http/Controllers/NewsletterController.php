@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\Subscriber;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -12,7 +13,7 @@ use Inertia\Inertia;
 
 class NewsletterController extends Controller
 {
-    private $categories;
+    private Collection $categories;
 
     public function __construct()
     {
@@ -21,7 +22,7 @@ class NewsletterController extends Controller
 
     public function index()
     {
-        $categories = Category::all();
+        $categories = $this->categories;
         $subscribers = Subscriber::all()->count();
 
         return Inertia::render('Newsletter', [
@@ -59,5 +60,14 @@ class NewsletterController extends Controller
         ]);
 
         return to_route('newsletter')->with('success', 'Je inschrijving is bevestigd. Check je mailbox!');
+    }
+
+    public function unsubscribe($token){
+        $subscriber = Subscriber::where('token', $token)->firstOrFail();
+        $subscriber->delete();
+
+        return Inertia::render('Unsubscribe', [
+            'categories' => $this->categories,
+        ]);
     }
 }
