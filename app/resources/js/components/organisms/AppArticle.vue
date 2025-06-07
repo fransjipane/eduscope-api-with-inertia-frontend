@@ -25,8 +25,8 @@ const publishedAgo = computed(() => useTimeAgo(props.newsitem.created_at));
                 </div>
             </div>
             <figure>
-                <img src="https://images.pexels.com/photos/1106468/pexels-photo-1106468.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-                    :alt="newsitem.img_alt">
+                <img :src="newsitem.storage_url"
+                    :alt="newsitem.image_alt">
             </figure>
             <p v-for="section in newsitem.sections" :key="section.order">
                 {{ section.text }}

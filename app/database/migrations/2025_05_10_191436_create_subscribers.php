@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('subscribers', function (Blueprint $table) {
-            $table->string('email')->unique()->primary(true);
+            $table->id();
+            $table->string('email')->unique();
+            $table->string('token')->unique();
             $table->timestamps();
         });
     }

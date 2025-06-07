@@ -5,7 +5,7 @@ import { Link } from '@inertiajs/vue3';
 import IconClock from '@/components/icons/IconClock.vue';
 
 const props = defineProps({
-    newsitem: Object
+    newsitem: Object,
 })
 
 const publishedAgo = computed(() => useTimeAgo(props.newsitem.created_at));
@@ -22,16 +22,12 @@ const publishedAgo = computed(() => useTimeAgo(props.newsitem.created_at));
                     {{ publishedAgo }}
                 </time>
             </div>
-            <p v-ellipsis="{ length: 200, symbol: '...' }">{{ newsitem.sections[0].text + " " +
-                newsitem.sections[1].text }}
+            <p v-ellipsis="{ length: 200, symbol: '...' }">{{ newsitem.sections[0].text  }}
             </p>
-            <!--             <Link :href="'/' + newsitem.id">
-            Lees meer
-            </Link> -->
         </div>
-        <figure>
-            <img src="https://jecrcuniversity.edu.in/wp-content/uploads/2023/02/7-THINGS-TO-MAKE-STUDENTS-LIFE-EASIER-1536x864.jpg.webp"
-                :alt="newsitem.img_alt">
+        <figure v-if="newsitem.image_url">
+            <img :src="newsitem.storage_url"
+                :alt="newsitem.image_alt">
         </figure>
         <Link class="overlay-link" :href="'/' + newsitem.id">
         Lees meer

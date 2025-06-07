@@ -7,12 +7,13 @@ use App\Http\Resources\CategoryResource;
 use App\Models\Category;
 use App\Models\Newsitem;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ApiCategoryController extends Controller
 {
     public function getCategories()
     {
-        $categories = Category::orderBy('title', 'asc')->get();
+        $categories = Category::orderBy('weight', 'desc')->get();
 
         return CategoryResource::collection($categories);
     }
@@ -42,7 +43,11 @@ class ApiCategoryController extends Controller
         $category = Category::findOrFail($id);
 
         $request->validate([
-            'title' => 'string|max:125|unique:categories,title',
+            'title' => [
+                'string',
+                'max:125',
+                Rule::unique('categories', 'title')->ignore($id),
+            ],
             'weight' => 'integer|min:0',
         ]);
 

@@ -14,8 +14,8 @@
         <form @submit.prevent="trySubscribe" novalidate>
             <SuccesAlert v-if="page.props.flash.success">{{ page.props.flash.success }}</SuccesAlert>
             <ErrorAlert v-if="errors.email">{{ errors.email }}</ErrorAlert>
-            <FormField class="single-input" v-model="form.email" :type="'email'" :label="'E-mail'" :required="true"
-                :id="'email'">
+            <FormField class="single-input" v-model="email" :type="'email'" :label="'E-mail'" :required="true"
+                :id="'email'" :error="emailError">
             </FormField>
             <button type="submit">Abonneren</button>
         </form>
@@ -23,7 +23,7 @@
 </template>
 
 <script setup>
-import { reactive } from 'vue';
+import {computed, reactive, ref} from 'vue';
 import ErrorAlert from '../components/atoms/ErrorAlert.vue'
 import SuccesAlert from '../components/atoms/SuccesAlert.vue'
 import FormField from '../components/molecules/FormField.vue';
@@ -36,13 +36,24 @@ defineProps({
 })
 
 const page = usePage()
-
-const form = reactive({
-    email: null,
+const submitted = ref(false)
+const emailError = computed(() => {
+    if (!submitted.value) return ''
+    if (!email.value) return 'E-mail is verplicht en werd niet ingevuld.'
+    return ''
 })
 
+const email = ref('')
+
 const trySubscribe = () => {
-    router.post('/nieuwsbrief', form)
+    submitted.value = true
+    if (emailError.value) return
+    router.post('/nieuwsbrief', { email: email.value }, {
+        onSuccess: () => {
+            submitted.value = false
+            email.value = '';
+        }
+    })
 }
 
 </script>
