@@ -30,6 +30,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/newsitems', [ApiNewsitemController::class, 'addNewsitem']);
     Route::post('/newsitems/{id}', [ApiNewsitemController::class, 'updateNewsitem'])
         ->whereNumber('id');
+    Route::patch('/newsitems/{id}', [ApiNewsitemController::class, 'updateStatus'])->whereNumber('id');
     Route::delete('/newsitems/{id}', [ApiNewsitemController::class, 'deleteNewsitem'])
         ->whereNumber('id');
 

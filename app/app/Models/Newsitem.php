@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Storage;
 class Newsitem extends Model
 {
 
-    protected $fillable = ['title', 'category_id', 'image_url', 'image_alt', 'sections', 'writer_id'];
+    protected $fillable = ['title', 'category_id', 'image_url', 'image_alt', 'sections', 'writer_id', 'status', 'admin_comment',];
     protected $appends = ['storage_url'];
 
     public function letter()

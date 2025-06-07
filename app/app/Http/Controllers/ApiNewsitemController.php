@@ -14,6 +14,11 @@ class ApiNewsitemController extends Controller
     public function getNewsitemsByUser()
     {
         $user = Auth::user();
+
+        if ($user->role === 'admin') {
+            return NewsitemResource::collection(Newsitem::with(['sections', 'links', 'category'])->get());
+        }
+
         return NewsitemResource::collection(Newsitem::where('writer_id', $user->id)
             ->whereIn('status', ['DRAFT', 'DECLINED'])
             ->with(['sections', 'links', 'category'])
@@ -23,10 +28,14 @@ class ApiNewsitemController extends Controller
     {
         $user = Auth::user();
 
-        $newsitem = Newsitem::with(['sections', 'links', 'writer', 'category'])
-            ->where('writer_id', $user->id)
-            ->findOrFail($id);
-
+        if ($user->role === 'admin') {
+            $newsitem = Newsitem::with(['sections', 'links', 'writer', 'category'])
+                ->findOrFail($id);
+        } else {
+            $newsitem = Newsitem::with(['sections', 'links', 'writer', 'category'])
+                ->where('writer_id', $user->id)
+                ->findOrFail($id);
+        }
         return new NewsitemResource($newsitem);
     }
     public function addNewsitem(Request $request)
@@ -145,5 +154,21 @@ class ApiNewsitemController extends Controller
         $newsitem->delete();
 
         return ['message' => 'The newsitem ' . $newsitem->title . ' has been deleted.'];
+    }
+    public function updateStatus($id, Request $request)
+    {
+        $newsitem = Newsitem::findOrFail($id);
+
+        $request->validate([
+            'status' => 'required|in:DRAFT,DECLINED,READY',
+            'admin_comment' => 'nullable|string|max:255'
+        ]);
+
+        $newsitem->update([
+            'status' => $request->status,
+            'admin_comment' => $request->admin_comment
+        ]);
+
+        return ['message' => 'The newsitem ' . $newsitem->title . ' has been updated.'];
     }
 }
