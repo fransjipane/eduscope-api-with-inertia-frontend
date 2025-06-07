@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('newsitem_link', function (Blueprint $table) {
-            $table->foreignId('newsitem_id')->constrained();
-            $table->foreignId('link_id')->constrained();
+            $table->foreignId('newsitem_id')->constrained()->onDelete('cascade');;
+            $table->foreignId('link_id')->constrained()->onDelete('cascade');;
             $table->primary(['newsitem_id', 'link_id']);
         });
     }

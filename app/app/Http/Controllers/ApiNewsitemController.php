@@ -8,6 +8,7 @@ use App\Models\Newsitem;
 use App\Models\Section;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class ApiNewsitemController extends Controller
 {
@@ -83,6 +84,7 @@ class ApiNewsitemController extends Controller
     public function updateNewsitem(Request $request, $id)
     {
         $newsitem = Newsitem::findOrFail($id);
+        Gate::authorize('update', $newsitem);
 
         $request->validate([
             'title' => 'sometimes|string|max:125|unique:newsitems,title,' . $newsitem->id,
