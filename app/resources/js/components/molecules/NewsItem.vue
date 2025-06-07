@@ -22,11 +22,10 @@ const publishedAgo = computed(() => useTimeAgo(props.newsitem.created_at));
                     {{ publishedAgo }}
                 </time>
             </div>
-            <p v-ellipsis="{ length: 200, symbol: '...' }">{{ newsitem.sections[0].text + " " +
-                newsitem.sections[1].text }}
+            <p v-ellipsis="{ length: 200, symbol: '...' }">{{ newsitem.sections[0].text  }}
             </p>
         </div>
-        <figure>
+        <figure v-if="newsitem.image_url">
             <img :src="newsitem.storage_url"
                 :alt="newsitem.image_alt">
         </figure>

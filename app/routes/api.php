@@ -28,7 +28,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/newsitems/{id}', [ApiNewsitemController::class, 'getNewsitemById'])
         ->whereNumber('id');
     Route::post('/newsitems', [ApiNewsitemController::class, 'addNewsitem']);
-    Route::patch('/newsitems/{id}', [ApiNewsitemController::class, 'updateNewsitem'])
+    Route::post('/newsitems/{id}', [ApiNewsitemController::class, 'updateNewsitem'])
         ->whereNumber('id');
     Route::delete('/newsitems/{id}', [ApiNewsitemController::class, 'deleteNewsitem'])
         ->whereNumber('id');
@@ -66,7 +66,7 @@ Route::get('/mail/render', function () {
 
     $token = Hash::make(Str::random(15));
 
-//    Mail::to('test@example.com')->send(new Newsletter($categories, $featuredNewsItem, $token));
-    return new Newsletter($categories, $featuredNewsItem, $token);
+    Mail::to('test@example.com')->send(new Newsletter($categories, $featuredNewsItem, $token));
+//    return new Newsletter($categories, $featuredNewsItem, $token);
 }
 );

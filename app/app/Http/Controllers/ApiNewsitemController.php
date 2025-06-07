@@ -16,14 +16,14 @@ class ApiNewsitemController extends Controller
         $user = Auth::user();
         return NewsitemResource::collection(Newsitem::where('writer_id', $user->id)
             ->whereIn('status', ['DRAFT', 'DECLINED'])
-            ->with('sections', 'links')
+            ->with(['sections', 'links', 'category'])
             ->get());
     }
     public function getNewsitemById($id)
     {
         $user = Auth::user();
 
-        $newsitem = Newsitem::with(['sections', 'links', 'writer'])
+        $newsitem = Newsitem::with(['sections', 'links', 'writer', 'category'])
             ->where('writer_id', $user->id)
             ->findOrFail($id);
 
@@ -65,7 +65,9 @@ class ApiNewsitemController extends Controller
         ]);
 
         $newsitem->sections()->createMany($request->sections);
-        $newsitem->links()->createMany($request->links);
+        foreach ($request->links as $link) {
+            $newsitem->links()->firstOrCreate($link);
+        }
 
         return ['message' => 'The newsitem has been created'];
     }
@@ -76,7 +78,7 @@ class ApiNewsitemController extends Controller
         $request->validate([
             'title' => 'sometimes|string|max:125|unique:newsitems,title,' . $newsitem->id,
             'category_id' => 'sometimes|exists:categories,id',
-            'image_url' => 'nullable|url|max:255',
+            'image_url' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
             'image_alt' => 'string|max:150',
             'sections' => 'sometimes|array',
             'sections.*.order' => 'required_with:sections|integer|min:0',
@@ -86,12 +88,35 @@ class ApiNewsitemController extends Controller
             'links.*.text' => 'required_with:links|string',
         ]);
 
-        $newsitem->update($request->only([
-            'title',
-            'category_id',
-            'image_url',
-            'image_alt',
-        ]));
+        if ($request->hasFile('image_url')) {
+            $image = $request->file('image_url');
+
+            $hashedName = $image->hashName();
+
+            $image->storeAs('', $hashedName, 'public');
+
+            $image = $hashedName;
+        }
+
+        $updateData = [];
+
+        if ($request->has('title')) {
+            $updateData['title'] = $request->title;
+        }
+
+        if ($request->has('category_id')) {
+            $updateData['category_id'] = $request->category_id;
+        }
+
+        if (isset($image)) {
+            $updateData['image_url'] = $image;
+        }
+
+        if ($request->has('image_alt')) {
+            $updateData['image_alt'] = $request->image_alt;
+        }
+
+        $newsitem->update($updateData);
 
         if ($request->filled('sections')) {
             $newsitem->sections()->delete();
@@ -101,12 +126,11 @@ class ApiNewsitemController extends Controller
         if ($request->filled('links')) {
             $newsitem->links()->detach();
 
-            foreach ($request->links as $linkData) {
-                $link = Link::firstOrCreate([
-                    'url' => $linkData['url']
-                ], [
-                    'text' => $linkData['text']
-                ]);
+            foreach ($request->links as $link) {
+                $link = Link::updateOrCreate(
+                    ['url' => $link['url']], // Zoek op URL
+                    ['text' => $link['text']] // Update/create met tekst
+                );
 
                 $newsitem->links()->attach($link->id);
             }
