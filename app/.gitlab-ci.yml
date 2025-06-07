@@ -1,0 +1,57 @@
+image: lorisleiva/laravel-docker:8.3
+
+stages:
+  - build
+#  - lint
+#  - test
+  - deploy
+
+default:
+  before_script:
+    - cd app
+
+# Build Stage
+composer:
+  stage: build
+  script:
+    - composer install --no-interaction --no-ansi --no-progress
+    - cp .env.example .env
+    - php artisan key:generate
+  artifacts:
+    paths:
+      - app/vendor/
+      - app/.env
+    expire_in: 1h
+
+# Lint stage
+#pint:
+#  stage: lint
+#  needs:
+#    - job: composer
+#      artifacts: true
+#  script:
+#    - vendor/bin/pint --test
+
+# Test Stage
+#unit_test:
+#  stage: test
+#  needs:
+#    - job: composer
+#      artifacts: true
+#  script:
+#    - php artisan test
+
+# Deploy Stage
+deploy:
+  stage: deploy
+  script:
+    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
+    - eval $(ssh-agent -s)
+    - chmod 400 "$SSH_PRIVATE_KEY"
+    - ssh-add "$SSH_PRIVATE_KEY"
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - echo -e "Host *\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
+    - ssh $SSH_USERNAME@cloudplesk.ikdoeict.be "export PATH=/opt/plesk/php/8.3/bin:\$PATH && cd /data/vhosts/remcominner.ikdoeict.be/eduscope-api.remcominner.ikdoeict.be && git pull origin master && cd app && composer install --no-interaction --prefer-dist --optimize-autoloader && php artisan migrate --force && php artisan optimize"
+  only:
+    - master
