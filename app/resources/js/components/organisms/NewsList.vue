@@ -6,7 +6,7 @@
             <NewsItem v-for="newsitem in newsitems" :key="newsitem.id" :newsitem="newsitem">
             </NewsItem>
         </ul>
-        <span v-else-if="!article">Er is nog niets gepubliceerd, kom later nog eens terug</span>
+        <span v-else-if="article">Er is nog niets gepubliceerd, kom later nog eens terug</span>
         <span v-else>We konden niets vinden binnen uit rubriek. Het spijt ons.</span>
     </section>
 </template>

@@ -1,0 +1,55 @@
+section.featured {
+    margin: 0rem auto;
+    padding: 2rem;
+    background: linear-gradient(327deg, rgb(177, 119, 119) 0%, #870303 100%);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+section.featured h2 {
+    width: 100%;
+    text-align: center;
+    color: #FCFCFCFF;
+}
+
+.featured-item {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.featured-item img {
+    border-radius: 16px;
+}
+
+.featured-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+.featured-content .posted {
+    order: 1;
+}
+
+.featured-content .posted time,
+.featured-content .posted .clock-icon {
+    color: #FCFCFCFF;
+}
+
+.featured-content h3 {
+    line-height: 130%;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 2.3rem);
+    color: #FCFCFCFF;
+    order: 2;
+    margin: 1rem 0;
+}
+.featured-content .sections {
+    order: 3;
+}
+.featured-content p {
+    color: #FCFCFCFF;
+}

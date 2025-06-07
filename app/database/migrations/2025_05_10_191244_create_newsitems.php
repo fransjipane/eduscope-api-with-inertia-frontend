@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('newsletter_id')->nullable()->constrained();
             $table->foreignId('writer_id')->constrained()->references('id')->on('users');
-            $table->foreignId('category_id')->constrained();
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');;
             $table->enum('status', ['SENT', 'DECLINED', 'DRAFT', 'READY'])->default('DRAFT');
             $table->string('title');
             $table->string('image_url')->nullable();

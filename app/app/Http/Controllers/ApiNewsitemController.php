@@ -8,31 +8,43 @@ use App\Models\Newsitem;
 use App\Models\Section;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class ApiNewsitemController extends Controller
 {
     public function getNewsitemsByUser()
     {
         $user = Auth::user();
-        return NewsitemResource::collection(Newsitem::where('writer_id', $user->id)->with('sections', 'links')->get());
+
+        if ($user->role === 'admin') {
+            return NewsitemResource::collection(Newsitem::with(['sections', 'links', 'category'])->get());
+        }
+
+        return NewsitemResource::collection(Newsitem::where('writer_id', $user->id)
+            ->whereIn('status', ['DRAFT', 'DECLINED'])
+            ->with(['sections', 'links', 'category'])
+            ->get());
     }
     public function getNewsitemById($id)
     {
         $user = Auth::user();
 
-        $newsitem = Newsitem::where('id', $id)
-            ->where('writer_id', $user->id)
-            ->with('sections', 'links')
-            ->firstOrFail();
-
+        if ($user->role === 'admin') {
+            $newsitem = Newsitem::with(['sections', 'links', 'writer', 'category'])
+                ->findOrFail($id);
+        } else {
+            $newsitem = Newsitem::with(['sections', 'links', 'writer', 'category'])
+                ->where('writer_id', $user->id)
+                ->findOrFail($id);
+        }
         return new NewsitemResource($newsitem);
     }
     public function addNewsitem(Request $request)
     {
         $request->validate([
-            'title' => 'required|string|max:125|unique:categories,title',
+            'title' => 'required|string|max:125',
             'category_id' => 'required|exists:categories,id',
-            'image_url' => 'nullable|url|max:255',
+            'image_url' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
             'image_alt' => 'string|max:150',
             'sections' => 'required|array',
             'sections.*.order' => 'required|integer|min:0',
@@ -44,27 +56,40 @@ class ApiNewsitemController extends Controller
 
         $user = Auth::user();
 
+        if ($request->hasFile('image_url')) {
+            $image = $request->file('image_url');
+
+            $hashedName = $image->hashName();
+
+            $image->storeAs('', $hashedName, 'public');
+
+            $image = $hashedName;
+        }
+
         $newsitem = Newsitem::create([
             'title' => $request->title,
             'category_id' => $request->category_id,
             'writer_id' => $user->id,
-            'image_url' => $request->image_url,
+            'image_url' => $image ?? null,
             'image_alt' => $request->image_alt,
         ]);
 
         $newsitem->sections()->createMany($request->sections);
-        $newsitem->links()->createMany($request->links);
+        foreach ($request->links as $link) {
+            $newsitem->links()->firstOrCreate($link);
+        }
 
         return ['message' => 'The newsitem has been created'];
     }
     public function updateNewsitem(Request $request, $id)
     {
         $newsitem = Newsitem::findOrFail($id);
+        Gate::authorize('update', $newsitem);
 
         $request->validate([
             'title' => 'sometimes|string|max:125|unique:newsitems,title,' . $newsitem->id,
             'category_id' => 'sometimes|exists:categories,id',
-            'image_url' => 'nullable|url|max:255',
+            'image_url' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
             'image_alt' => 'string|max:150',
             'sections' => 'sometimes|array',
             'sections.*.order' => 'required_with:sections|integer|min:0',
@@ -74,12 +99,35 @@ class ApiNewsitemController extends Controller
             'links.*.text' => 'required_with:links|string',
         ]);
 
-        $newsitem->update($request->only([
-            'title',
-            'category_id',
-            'image_url',
-            'image_alt',
-        ]));
+        if ($request->hasFile('image_url')) {
+            $image = $request->file('image_url');
+
+            $hashedName = $image->hashName();
+
+            $image->storeAs('', $hashedName, 'public');
+
+            $image = $hashedName;
+        }
+
+        $updateData = [];
+
+        if ($request->has('title')) {
+            $updateData['title'] = $request->title;
+        }
+
+        if ($request->has('category_id')) {
+            $updateData['category_id'] = $request->category_id;
+        }
+
+        if (isset($image)) {
+            $updateData['image_url'] = $image;
+        }
+
+        if ($request->has('image_alt')) {
+            $updateData['image_alt'] = $request->image_alt;
+        }
+
+        $newsitem->update($updateData);
 
         if ($request->filled('sections')) {
             $newsitem->sections()->delete();
@@ -87,18 +135,42 @@ class ApiNewsitemController extends Controller
         }
 
         if ($request->filled('links')) {
-            $newsitem->links()->delete();
-            $newsitem->links()->createMany($request->links);
+            $newsitem->links()->detach();
+
+            foreach ($request->links as $link) {
+                $link = Link::updateOrCreate(
+                    ['url' => $link['url']], // Zoek op URL
+                    ['text' => $link['text']] // Update/create met tekst
+                );
+
+                $newsitem->links()->attach($link->id);
+            }
         }
 
         return ['message' => 'The newsitem has been updated'];
     }
-    public function deleteNewsitemy($id)
+    public function deleteNewsitem($id)
     {
         $newsitem = Newsitem::findOrFail($id);
 
         $newsitem->delete();
 
         return ['message' => 'The newsitem ' . $newsitem->title . ' has been deleted.'];
+    }
+    public function updateStatus($id, Request $request)
+    {
+        $newsitem = Newsitem::findOrFail($id);
+
+        $request->validate([
+            'status' => 'required|in:DRAFT,DECLINED,READY',
+            'admin_comment' => 'nullable|string|max:255'
+        ]);
+
+        $newsitem->update([
+            'status' => $request->status,
+            'admin_comment' => $request->admin_comment
+        ]);
+
+        return ['message' => 'The newsitem ' . $newsitem->title . ' has been updated.'];
     }
 }

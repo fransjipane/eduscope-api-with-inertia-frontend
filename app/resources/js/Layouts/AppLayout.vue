@@ -14,7 +14,7 @@ defineProps({
 
 <template>
     <AppHeader @toggle-menu="isAsideOpen = !isAsideOpen" :menu-open="isAsideOpen" />
-    <main class="container">
+    <main id="main" class="container">
         <AppAside :categories="categories" :open="isAsideOpen" @close="isAsideOpen = false"></AppAside>
         <div class="main-content">
             <slot></slot>
@@ -33,6 +33,10 @@ defineProps({
         display: grid;
         grid-template-columns: 15rem 1fr;
         gap: 0;
+    }
+
+    .main-content {
+        padding-left: 1rem;
     }
 }
 </style>

@@ -32,7 +32,7 @@ class NewsitemSeeder extends Seeder
             'category_id' => $category->id,
             'status' => 'DRAFT',
             'title' => 'Eerste nieuwsitem',
-            'image_url' => null,
+            'image_url' => 'Pab1DodRWxczADiElJlTHL9RVwfi61DHuGljvfsC.jpg',
             'image_alt' => 'Afbeelding omschrijving',
             'admin_comment' => null,
         ]);

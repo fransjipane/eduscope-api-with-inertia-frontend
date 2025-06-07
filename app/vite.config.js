@@ -6,7 +6,8 @@ export default defineConfig({
     server: {
         hmr: {
             host: 'localhost'
-        }
+        },
+        port: 5174,
     },
     plugins: [
         vue(),

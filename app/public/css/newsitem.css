@@ -1,0 +1,41 @@
+li {
+    border: 3px solid #106D8AFF;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: #F5F5F5FF;
+    padding: 2rem;
+    box-shadow: 0 0 15px 0 rgba(0, 0, 0, .3);
+    border-radius: 15px;
+    transition: all ease-in-out .2s;
+}
+
+li p,
+li time {
+    color: #131313FF;
+}
+
+li .content {
+    order: 2;
+    color: #FCFCFCFF;
+    margin-top: 2rem;
+}
+
+li .content .posted {
+    margin-top: .2rem;
+}
+
+li .content .posted time,
+li .content .posted .clock-icon {
+    color: #131313FF;
+}
+
+li .content h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #9B0505FF;
+}
+
+li .content p {
+    margin: 1.2rem auto;
+}

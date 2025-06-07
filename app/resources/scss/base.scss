@@ -14,12 +14,15 @@
 
     --alert-background: #fddee1;
     --alert-text: #c6091c;
+    --color-outline: #2b00ff;
     --succes-background: #cef8d5;
     --succes-text: #0d6619;
 
     --container-padding: 1rem;
 
     --border-grey-thin: 1px solid #d0d0d0;
+    --border-red: 2px solid var(--color-accent);
+    --border-blue: 2px solid var(--color-primary);
 
     --border-radius-card: 15px;
 }
@@ -41,7 +44,7 @@ body {
         background-color 0.5s;
     line-height: 1.6;
     font-family:
-        Poppins,
+        Roboto,
         Inter,
         sans-serif;
     font-size: 1rem;
