@@ -20,7 +20,7 @@ Schedule::call(function () {
         },
         'categories.newsitems' => function ($query) {
             $query->where('status', 'READY');
-        }
+        },
     ])
         ->where('send_at', '=', $now)
         ->where('status', '=', 'READY')

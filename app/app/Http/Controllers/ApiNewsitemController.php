@@ -238,12 +238,12 @@ class ApiNewsitemController extends Controller
             'status' => 'required|in:DRAFT,DECLINED,READY',
             'admin_comment' => 'nullable|string|max:255',
         ],
-        [
-        'status.required' => 'De status is verplicht.',
-        'status.in' => 'De opgegeven status is ongeldig. Kies uit: DRAFT, DECLINED of READY.',
-        'admin_comment.string' => 'De opmerking moet een tekst zijn.',
-        'admin_comment.max' => 'De opmerking mag niet langer zijn dan 255 tekens.',
-    ]
+            [
+                'status.required' => 'De status is verplicht.',
+                'status.in' => 'De opgegeven status is ongeldig. Kies uit: DRAFT, DECLINED of READY.',
+                'admin_comment.string' => 'De opmerking moet een tekst zijn.',
+                'admin_comment.max' => 'De opmerking mag niet langer zijn dan 255 tekens.',
+            ]
         );
 
         $newsitem->update([
