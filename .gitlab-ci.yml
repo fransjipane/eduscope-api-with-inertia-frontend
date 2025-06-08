@@ -2,8 +2,8 @@ image: lorisleiva/laravel-docker:8.3
 
 stages:
   - build
-#  - lint
-#  - test
+  - lint
+  - test
   - deploy
 
 default:
@@ -24,22 +24,22 @@ composer:
     expire_in: 1h
 
 # Lint stage
-#pint:
-#  stage: lint
-#  needs:
-#    - job: composer
-#      artifacts: true
-#  script:
-#    - vendor/bin/pint --test
+pint:
+  stage: lint
+  needs:
+    - job: composer
+      artifacts: true
+  script:
+    - vendor/bin/pint --test
 
 # Test Stage
-#unit_test:
-#  stage: test
-#  needs:
-#    - job: composer
-#      artifacts: true
-#  script:
-#    - php artisan test
+unit_test:
+  stage: test
+  needs:
+    - job: composer
+      artifacts: true
+  script:
+    - php artisan test
 
 # Deploy Stage
 deploy:

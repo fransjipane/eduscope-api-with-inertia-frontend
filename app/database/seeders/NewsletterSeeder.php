@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Newsletter;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class NewsletterSeeder extends Seeder
@@ -20,6 +19,11 @@ class NewsletterSeeder extends Seeder
 
         Newsletter::create([
             'status' => 'READY',
+            'send_at' => now()->addDays(7),
+        ]);
+
+        Newsletter::create([
+            'status' => 'DECLINED',
             'send_at' => now()->addDays(7),
         ]);
     }

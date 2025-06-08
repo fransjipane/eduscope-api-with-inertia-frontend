@@ -2,9 +2,7 @@
 
 namespace App\Mail;
 
-use App\Models\Category;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
@@ -20,8 +18,7 @@ class InviteWriter extends Mailable
      */
     public function __construct(
         public string $token,
-    )
-    {}
+    ) {}
 
     /**
      * Get the message envelope.

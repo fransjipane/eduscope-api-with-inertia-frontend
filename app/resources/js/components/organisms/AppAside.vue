@@ -38,7 +38,7 @@ defineEmits(['close'])
                         </Link>
                     </li>
                 </ul>
-                <a href="https://odisee.be" target="_blank" class="odisee button"><span>Ga naar Odisee</span>
+                <a href="https://odisee.be/ELOICT" target="_blank" class="odisee button"><span>Ga naar Odisee</span>
                     <IconLink class="link" />
                 </a>
             </nav>

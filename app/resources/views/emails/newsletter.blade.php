@@ -8,13 +8,6 @@
     <link rel="stylesheet" href="{{ base_path('public/css/app.css') }}">
     <link rel="stylesheet" href="{{ base_path('public/css/base.css') }}">
     <link rel="stylesheet" href="{{ base_path('public/css/fonts.css') }}">
-{{--    <link rel="stylesheet" href="{{ base_path('public/css/newsitem.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ base_path('public/css/featured.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/app.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/base.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/newsitem.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/featured.css') }}">--}}
     <title>Nieuwsbrief</title>
 </head>
 <body>
@@ -31,6 +24,7 @@
             </ul>
         @endif
     @endforeach
+
     <section class="newsletter-section ict-opleiding">
         <h2>Bachelor Elektronica-ICT aan de Technologiecampus Gent</h2>
 

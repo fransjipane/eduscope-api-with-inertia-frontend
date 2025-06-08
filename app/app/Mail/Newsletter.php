@@ -2,10 +2,8 @@
 
 namespace App\Mail;
 
-use App\Models\Category;
 use App\Models\Newsitem;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -24,10 +22,7 @@ class Newsletter extends Mailable
         public Collection $categories,
         public Newsitem $featured_newsitem,
         public string $token,
-    )
-    {
-
-    }
+    ) {}
 
     /**
      * Get the message envelope.

@@ -26,11 +26,11 @@ class NewsitemType extends GraphQLType
             ],
             'title' => [
                 'type' => Type::nonNull(Type::string()),
-                'description' => 'The text content of the section'
+                'description' => 'The text content of the section',
             ],
             'sections' => [
                 'type' => Type::nonNull(Type::listOf(GraphQL::type('Section'))),
-                'description' => 'The sections of the newsitem'
+                'description' => 'The sections of the newsitem',
             ],
             'status' => [
                 'type' => Type::nonNull(GraphQL::type('StatusEnum')),
@@ -38,15 +38,15 @@ class NewsitemType extends GraphQLType
             ],
             'image_url' => [
                 'type' => Type::string(),
-                'description' => 'The image to be displayed on the newsitem'
+                'description' => 'The image to be displayed on the newsitem',
             ],
             'image_alt' => [
                 'type' => Type::nonNull(Type::string()),
-                'description' => 'The alt text of the image'
+                'description' => 'The alt text of the image',
             ],
             'admin_comment' => [
                 'type' => Type::string(),
-                'description' => 'The comment made by an admin'
+                'description' => 'The comment made by an admin',
             ],
             'created_at' => [
                 'type' => Type::string(),
