@@ -17,7 +17,7 @@ class ApiAuthController extends Controller
             return response(['message' => 'The user has been authenticated successfully'], 200);
         }
 
-        return response(['message' => 'The provided credentials do not match our records.'], 401);
+        return response(['message' => 'De opgegeven inloggegevens komen niet overeen met onze gegevens.'], 401);
     }
 
     public function logout(Request $request): Response

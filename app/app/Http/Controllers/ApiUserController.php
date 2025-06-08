@@ -27,26 +27,32 @@ class ApiUserController extends Controller
         $writer = User::findOrFail($id);
 
         if ($writer->role == 'admin') {
-            return ['message' => 'The writer '.$writer->first_name.' '.$writer->last_name.' is already an admin'];
+            return ['message' => 'De redacteur '.$writer->first_name.' '.$writer->last_name.' is al een administrator'];
         }
 
         $writer->role = 'admin';
         $writer->save();
 
-        return ['message' => 'The writer '.$writer->first_name.' '.$writer->last_name.' has been promoted'];
+        return ['message' => 'De redacteur '.$writer->first_name.' '.$writer->last_name.' is gepromoveerd naar administrator.'];
     }
 
     public function inviteWriter(Request $request): array
     {
         $request->validate([
             'email' => 'required|email:rfc,dns|unique:invited_writers,email',
-        ]);
+        ],
+            [
+                'email.required' => 'Het e-mailadres is verplicht.',
+                'email.email' => 'Het e-mailadres is ongeldig.',
+                'email.unique' => 'Dit e-mailadres is al uitgenodigd.',
+            ]
+        );
 
         $token = Str::uuid();
 
         InvitedWriter::create(['email' => $request->email, 'token' => $token]);
         Mail::to($request->email)->send(new \App\Mail\InviteWriter($token));
 
-        return ['message' => 'The writer has been invited'];
+        return ['message' => 'De uitnodiging is succesvol verzonden naar '.$request->email.'.'];
     }
 }

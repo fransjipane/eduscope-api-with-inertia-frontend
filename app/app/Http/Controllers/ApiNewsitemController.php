@@ -54,7 +54,41 @@ class ApiNewsitemController extends Controller
             'links' => 'nullable|array',
             'links.*.url' => 'required|url|max:225',
             'links.*.text' => 'required|string',
-        ]);
+        ],
+            [
+                'title.required' => 'Titel is verplicht.',
+                'title.string' => 'Titel moet tekst zijn.',
+                'title.max' => 'Titel mag maximaal 125 tekens bevatten.',
+
+                'category_id.required' => 'Categorie is verplicht.',
+                'category_id.exists' => 'Geselecteerde categorie bestaat niet.',
+
+                'image_url.image' => 'Bestand moet een afbeelding zijn.',
+                'image_url.mimes' => 'Afbeelding moet een van de volgende formaten hebben: jpg, jpeg, png, gif, webp.',
+                'image_url.max' => 'Afbeelding mag maximaal 2 MB groot zijn.',
+
+                'image_alt.string' => 'Alternatieve tekst moet een tekst zijn.',
+                'image_alt.max' => 'Alternatieve tekst mag maximaal 150 tekens bevatten.',
+
+                'sections.required' => 'Secties zijn verplicht.',
+                'sections.array' => 'Secties moeten een array zijn.',
+
+                'sections.*.order.required' => 'Volgorde van elke sectie is verplicht.',
+                'sections.*.order.integer' => 'Volgorde moet een geheel getal zijn.',
+                'sections.*.order.min' => 'Volgorde moet minimaal 0 zijn.',
+
+                'sections.*.text.required' => 'Tekst van elke sectie is verplicht.',
+                'sections.*.text.string' => 'Tekst moet een tekst zijn.',
+
+                'links.array' => 'Links moeten een array zijn.',
+
+                'links.*.url.required' => 'URL van elke link is verplicht.',
+                'links.*.url.url' => 'URL moet een geldig webadres zijn.',
+                'links.*.url.max' => 'URL mag maximaal 225 tekens bevatten.',
+
+                'links.*.text.required' => 'Tekst van elke link is verplicht.',
+                'links.*.text.string' => 'Tekst moet een tekst zijn.',
+            ]);
 
         $user = Auth::user();
 
@@ -86,7 +120,7 @@ class ApiNewsitemController extends Controller
             $newsitem->links()->syncWithoutDetaching([$link->id]);
         }
 
-        return ['message' => 'The newsitem has been created'];
+        return ['message' => 'De drat is succesvol aangemaakt.'];
     }
 
     public function updateNewsitem(Request $request, $id)
@@ -105,7 +139,35 @@ class ApiNewsitemController extends Controller
             'links' => 'nullable|array',
             'links.*.url' => 'required_with:links|url|max:225',
             'links.*.text' => 'required_with:links|string',
-        ]);
+        ],
+            [
+                'title.string' => 'De titel moet een tekst zijn.',
+                'title.max' => 'De titel mag maximaal 125 tekens bevatten.',
+                'title.unique' => 'Deze titel is al in gebruik.',
+
+                'category_id.exists' => 'De opgegeven categorie bestaat niet.',
+
+                'image_url.image' => 'Het bestand moet een afbeelding zijn.',
+                'image_url.mimes' => 'De afbeelding moet van het type jpg, jpeg, png, gif of webp zijn.',
+                'image_url.max' => 'De afbeelding mag maximaal 2 MB groot zijn.',
+
+                'image_alt.string' => 'De alternatieve tekst moet een tekst zijn.',
+                'image_alt.max' => 'De alternatieve tekst mag maximaal 150 tekens bevatten.',
+
+                'sections.array' => 'Secties moeten een array zijn.',
+                'sections.*.order.required_with' => 'De volgorde is verplicht wanneer er secties zijn.',
+                'sections.*.order.integer' => 'De volgorde moet een geheel getal zijn.',
+                'sections.*.order.min' => 'De volgorde moet minimaal 0 zijn.',
+                'sections.*.text.required_with' => 'Tekst is verplicht wanneer er secties zijn.',
+                'sections.*.text.string' => 'De tekst moet een tekst zijn.',
+
+                'links.array' => 'Links moeten een array zijn.',
+                'links.*.url.required_with' => 'De URL is verplicht wanneer er links zijn.',
+                'links.*.url.url' => 'De URL moet een geldig webadres zijn.',
+                'links.*.url.max' => 'De URL mag maximaal 225 tekens bevatten.',
+                'links.*.text.required_with' => 'De tekst is verplicht wanneer er links zijn.',
+                'links.*.text.string' => 'De tekst moet een tekst zijn.',
+            ]);
 
         if ($request->hasFile('image_url')) {
             $image = $request->file('image_url');
@@ -155,7 +217,7 @@ class ApiNewsitemController extends Controller
             }
         }
 
-        return ['message' => 'The newsitem has been updated'];
+        return ['message' => 'Het nieuwsitem is succesvol aangepast'];
     }
 
     public function deleteNewsitem($id)
@@ -164,7 +226,7 @@ class ApiNewsitemController extends Controller
 
         $newsitem->delete();
 
-        return ['message' => 'The newsitem '.$newsitem->title.' has been deleted.'];
+        return ['message' => 'Het nieuwsitem is succesvol verwijderd.'];
     }
 
     public function updateStatus($id, Request $request)
@@ -181,6 +243,6 @@ class ApiNewsitemController extends Controller
             'admin_comment' => $request->admin_comment,
         ]);
 
-        return ['message' => 'The newsitem '.$newsitem->title.' has been updated.'];
+        return ['message' => 'De status is succesvol aangepast.'];
     }
 }

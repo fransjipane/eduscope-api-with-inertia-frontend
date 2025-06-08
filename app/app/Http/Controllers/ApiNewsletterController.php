@@ -33,7 +33,7 @@ class ApiNewsletterController extends Controller
 
         Mail::to($user->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featured_newsitem, ''));
 
-        return ['message' => 'The newsletter has been sent'];
+        return ['message' => 'De nieuwsbrief is verzonden naar '.$user->email.'.'];
     }
 
     public function createNewsletter(Request $request)
@@ -43,7 +43,16 @@ class ApiNewsletterController extends Controller
             'categories' => 'required|array',
             'categories.*' => 'required|integer|exists:categories,id',
             'send_at' => 'required|date',
-        ]);
+        ],
+            [
+                'categories.required' => 'Categorieën zijn verplicht.',
+                'categories.array' => 'Categorieën moeten een lijst zijn.',
+                'categories.*.required' => 'Elke categorie is verplicht.',
+                'categories.*.integer' => 'Elke categorie moet een nummer zijn.',
+                'categories.*.exists' => 'Een opgegeven categorie bestaat niet.',
+                'send_at.required' => 'De verzenddatum is verplicht.',
+                'send_at.date' => 'De verzenddatum moet een geldige datum zijn.',
+            ]);
 
         $newsletter = Newsletter::create([
             'send_at' => $request->send_at,
@@ -52,7 +61,7 @@ class ApiNewsletterController extends Controller
 
         $newsletter->categories()->sync($request->categories);
 
-        return ['message' => 'The newsletter has been created'];
+        return ['message' => 'De nieuwsbrief is succesvol aangemaakt.'];
     }
 
     public function updateNewsletter($id, Request $request)
@@ -61,10 +70,17 @@ class ApiNewsletterController extends Controller
 
         $request->validate([
             'categories' => 'nullable|array',
-            'categories.*' => 'nullable|integer|exists:categories,id',
+            'categories.*' => 'integer|exists:categories,id',
             'status' => 'nullable|in:DRAFT,DECLINED,READY',
             'send_at' => 'nullable|date',
-        ]);
+        ],
+            [
+                'categories.array' => 'De categorieën moeten een lijst zijn.',
+                'categories.*.integer' => 'Elke categorie moet een geldig nummer zijn.',
+                'categories.*.exists' => 'Een of meer categorieën bestaan niet.',
+                'status.in' => 'De status moet een van de volgende zijn: DRAFT, DECLINED, READY.',
+                'send_at.date' => 'De verzenddatum moet een geldige datum zijn.',
+            ]);
 
         if (isset($request->categories)) {
             $newsletter->categories()->sync($request->categories);
@@ -80,6 +96,6 @@ class ApiNewsletterController extends Controller
             $newsletter->save();
         }
 
-        return ['message' => 'The newsletter has been updated'];
+        return ['message' => 'De nieuwsbrief is succesvol aangepast.'];
     }
 }
