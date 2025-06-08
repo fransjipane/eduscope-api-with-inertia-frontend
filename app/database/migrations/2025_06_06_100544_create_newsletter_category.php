@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('newsletter_category', function (Blueprint $table) {
-            $table->foreignId('newsletter_id')->constrained()->onDelete('cascade');;
-            $table->foreignId('category_id')->constrained()->onDelete('cascade');;
+            $table->foreignId('newsletter_id')->constrained()->onDelete('cascade');
+            $table->foreignId('category_id')->constrained()->onDelete('cascade');
             $table->primary(['newsletter_id', 'category_id']);
         });
     }

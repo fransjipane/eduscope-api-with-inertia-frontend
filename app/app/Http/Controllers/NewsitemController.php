@@ -4,10 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Newsitem;
-use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 
 class NewsitemController extends Controller
@@ -68,7 +66,7 @@ class NewsitemController extends Controller
             'categories' => $this->categories,
             'newsitems' => $newsitems,
             'featured_newsitem' => $featuredNewsItem,
-            'category' => $category
+            'category' => $category,
         ]);
     }
 }

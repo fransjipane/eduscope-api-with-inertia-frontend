@@ -15,7 +15,7 @@ class NewsitemQuery extends Query
 {
     protected $attributes = [
         'name' => 'newsitem',
-        'description' => 'Query all newsitems'
+        'description' => 'Query all newsitems',
     ];
 
     public function type(): Type

@@ -12,12 +12,15 @@ use Illuminate\Support\Facades\Mail;
 
 class ApiNewsletterController extends Controller
 {
-    public function getNewsletters() {
+    public function getNewsletters()
+    {
         $newsletters = Newsletter::with('categories')->orderBy('send_at', 'desc')->get();
 
         return NewsletterResource::collection($newsletters);
     }
-    public function sendPreview($id) {
+
+    public function sendPreview($id)
+    {
         $newsletter = Newsletter::with(['categories.newsitems' => function ($query) {
             $query->where('status', 'READY');
         }])->findOrFail($id);
@@ -28,11 +31,13 @@ class ApiNewsletterController extends Controller
             return NewsItem::inRandomOrder()->first();
         });
 
-        Mail::to($user->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featured_newsitem, ''));;
+        Mail::to($user->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featured_newsitem, ''));
 
         return ['message' => 'The newsletter has been sent'];
     }
-    public function createNewsletter( Request $request) {
+
+    public function createNewsletter(Request $request)
+    {
 
         $request->validate([
             'categories' => 'required|array',
@@ -49,7 +54,9 @@ class ApiNewsletterController extends Controller
 
         return ['message' => 'The newsletter has been created'];
     }
-    public function updateNewsletter($id, Request $request) {
+
+    public function updateNewsletter($id, Request $request)
+    {
         $newsletter = Newsletter::findOrFail($id);
 
         $request->validate([

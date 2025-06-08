@@ -16,7 +16,7 @@ class CategoryQuery extends Query
 {
     protected $attributes = [
         'name' => 'categories',
-        'description' => 'A query'
+        'description' => 'A query',
     ];
 
     public function type(): Type

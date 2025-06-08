@@ -8,7 +8,8 @@ class Newsletter extends Model
 {
     protected $fillable = ['categories', 'status', 'send_at', 'updated_at'];
 
-    public function categories(){
+    public function categories()
+    {
         return $this->belongsToMany(Category::class, 'newsletter_category');
     }
 }

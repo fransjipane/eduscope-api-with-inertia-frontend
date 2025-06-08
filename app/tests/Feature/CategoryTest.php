@@ -15,7 +15,6 @@ class CategoryTest extends TestCase
      */
     use RefreshDatabase;
 
-
     public function test_it_can_list_all_categories(): void
     {
         Sanctum::actingAs(User::factory()->create(), ['*']);
@@ -30,26 +29,24 @@ class CategoryTest extends TestCase
             ->assertJsonFragment(['title' => 'Sport']);
     }
 
-
     public function test_it_can_show_a_single_category_with_newsitems(): void
     {
         Sanctum::actingAs(User::factory()->create(), ['*']);
 
-        $category =  Category::create(['title' => 'Nieuws', 'weight' => 10]);
+        $category = Category::create(['title' => 'Nieuws', 'weight' => 10]);
 
         $response = $this->getJson("/api/categories/{$category->id}");
 
         $response->assertStatus(200)
             ->assertJsonFragment(['title' => $category->title])
             ->assertJsonStructure(['data' => [
-                        'id',
-                        'title',
-                        'weight',
-                        'newsitems',
-                    ]]);
+                'id',
+                'title',
+                'weight',
+                'newsitems',
+            ]]);
 
     }
-
 
     public function test_it_can_add_a_new_category(): void
     {
@@ -67,7 +64,6 @@ class CategoryTest extends TestCase
 
         $this->assertDatabaseHas('categories', $data);
     }
-
 
     public function test_it_validates_required_fields_when_creating_category(): void
     {

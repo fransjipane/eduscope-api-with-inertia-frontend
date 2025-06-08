@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Resources\CategoryLongResource;
 use App\Http\Resources\CategoryResource;
 use App\Models\Category;
-use App\Models\Newsitem;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -65,6 +64,6 @@ class ApiCategoryController extends Controller
 
         $category->delete();
 
-        return ['message' => 'The category ' . $category->title . ' has been deleted.'];
+        return ['message' => 'The category '.$category->title.' has been deleted.'];
     }
 }

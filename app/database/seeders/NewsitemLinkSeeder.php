@@ -4,9 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Link;
 use App\Models\Newsitem;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 
 class NewsitemLinkSeeder extends Seeder
 {

@@ -7,7 +7,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class NewsletterResource extends JsonResource
 {
-
     /**
      * Transform the resource into an array.
      *
@@ -19,7 +18,7 @@ class NewsletterResource extends JsonResource
             'id' => $this->id,
             'status' => $this->status,
             'categories' => CategoryLongResource::collection($this->whenLoaded('categories')),
-            'send_at' => $this->send_at
+            'send_at' => $this->send_at,
         ];
     }
 }

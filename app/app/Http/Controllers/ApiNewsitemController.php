@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Http\Resources\NewsitemResource;
 use App\Models\Link;
 use App\Models\Newsitem;
-use App\Models\Section;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -25,6 +24,7 @@ class ApiNewsitemController extends Controller
             ->with(['sections', 'links', 'category'])
             ->get());
     }
+
     public function getNewsitemById($id)
     {
         $user = Auth::user();
@@ -37,8 +37,10 @@ class ApiNewsitemController extends Controller
                 ->where('writer_id', $user->id)
                 ->findOrFail($id);
         }
+
         return new NewsitemResource($newsitem);
     }
+
     public function addNewsitem(Request $request)
     {
         $request->validate([
@@ -86,13 +88,14 @@ class ApiNewsitemController extends Controller
 
         return ['message' => 'The newsitem has been created'];
     }
+
     public function updateNewsitem(Request $request, $id)
     {
         $newsitem = Newsitem::findOrFail($id);
         Gate::authorize('update', $newsitem);
 
         $request->validate([
-            'title' => 'sometimes|string|max:125|unique:newsitems,title,' . $newsitem->id,
+            'title' => 'sometimes|string|max:125|unique:newsitems,title,'.$newsitem->id,
             'category_id' => 'sometimes|exists:categories,id',
             'image_url' => 'nullable|image|mimes:jpg,jpeg,png,gif,webp|max:2048',
             'image_alt' => 'string|max:150',
@@ -154,28 +157,30 @@ class ApiNewsitemController extends Controller
 
         return ['message' => 'The newsitem has been updated'];
     }
+
     public function deleteNewsitem($id)
     {
         $newsitem = Newsitem::findOrFail($id);
 
         $newsitem->delete();
 
-        return ['message' => 'The newsitem ' . $newsitem->title . ' has been deleted.'];
+        return ['message' => 'The newsitem '.$newsitem->title.' has been deleted.'];
     }
+
     public function updateStatus($id, Request $request)
     {
         $newsitem = Newsitem::findOrFail($id);
 
         $request->validate([
             'status' => 'required|in:DRAFT,DECLINED,READY',
-            'admin_comment' => 'nullable|string|max:255'
+            'admin_comment' => 'nullable|string|max:255',
         ]);
 
         $newsitem->update([
             'status' => $request->status,
-            'admin_comment' => $request->admin_comment
+            'admin_comment' => $request->admin_comment,
         ]);
 
-        return ['message' => 'The newsitem ' . $newsitem->title . ' has been updated.'];
+        return ['message' => 'The newsitem '.$newsitem->title.' has been updated.'];
     }
 }
