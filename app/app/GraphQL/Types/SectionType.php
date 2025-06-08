@@ -13,7 +13,7 @@ class SectionType extends GraphQLType
     protected $attributes = [
         'name' => 'Section',
         'description' => 'A section of a newsitem',
-        'model' => Section::class
+        'model' => Section::class,
     ];
 
     public function fields(): array
@@ -29,7 +29,7 @@ class SectionType extends GraphQLType
             ],
             'text' => [
                 'type' => Type::nonNull(Type::string()),
-                'description' => 'The text content of the section'
+                'description' => 'The text content of the section',
             ],
         ];
     }

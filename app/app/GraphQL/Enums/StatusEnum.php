@@ -15,7 +15,7 @@ class StatusEnum extends EnumType
             'SENT' => 'sent',
             'DECLINED' => 'declined',
             'DRAFT' => 'draft',
-            'READY' => 'ready'
+            'READY' => 'ready',
         ],
     ];
 }

@@ -14,7 +14,7 @@ class CategoryType extends GraphQLType
     protected $attributes = [
         'name' => 'Category',
         'description' => 'A category for newsitems',
-        'model' => Category::class
+        'model' => Category::class,
     ];
 
     public function fields(): array
@@ -30,12 +30,12 @@ class CategoryType extends GraphQLType
             ],
             'weight' => [
                 'type' => Type::nonNull(Type::int()),
-                'description' => 'The weight of the category to determine the order in the newsleter'
+                'description' => 'The weight of the category to determine the order in the newsleter',
             ],
             'newsitems' => [
                 'type' => Type::listOf(GraphQL::type('Newsitem')),
-                'description' => 'The newsitems that belong to the category'
-            ]
+                'description' => 'The newsitems that belong to the category',
+            ],
         ];
     }
 }

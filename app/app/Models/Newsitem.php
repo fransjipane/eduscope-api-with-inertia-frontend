@@ -4,18 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
 
 class Newsitem extends Model
 {
+    protected $fillable = ['title', 'category_id', 'image_url', 'image_alt', 'sections', 'writer_id', 'status', 'admin_comment'];
 
-    protected $fillable = ['title', 'category_id', 'image_url', 'image_alt', 'sections', 'writer_id', 'status', 'admin_comment',];
     protected $appends = ['storage_url'];
-
-    public function letter()
-    {
-        return  $this->belongsTo(Newsletter::class);
-    }
 
     public function writer()
     {
@@ -40,7 +34,7 @@ class Newsitem extends Model
     protected function storageUrl(): Attribute
     {
         return new Attribute(
-            get: fn () => asset('storage/' . $this->image_url),
+            get: fn () => asset('storage/'.$this->image_url),
         );
     }
 }

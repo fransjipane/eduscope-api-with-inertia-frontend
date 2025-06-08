@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\InvitedWriter;
-use App\Models\Subscriber;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -30,7 +29,7 @@ class UserController extends Controller
         ]);
     }
 
-    public function  store(Request $request)
+    public function store(Request $request)
     {
         $validator = Validator::make(
             $request->all(),
@@ -64,10 +63,9 @@ class UserController extends Controller
             'last_name' => $request->last_name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'writer'
+            'role' => 'writer',
         ]);
         $invitedWriter->delete();
-
 
         return to_route('register', ['token' => $request->token])
             ->with('success', 'We hebben je registratie goed ontvangen. Je kan nu aan de slag als redacteur.');

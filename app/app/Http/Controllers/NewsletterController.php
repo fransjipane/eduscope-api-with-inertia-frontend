@@ -9,7 +9,6 @@ use App\Models\Subscriber;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -31,7 +30,7 @@ class NewsletterController extends Controller
 
         return Inertia::render('Newsletter', [
             'categories' => $categories,
-            'subscribers' => $subscribers
+            'subscribers' => $subscribers,
         ]);
     }
 
@@ -44,8 +43,8 @@ class NewsletterController extends Controller
             ],
             [
                 'required' => 'E-mail is verplicht en werd niet ingevuld.',
-                'email' =>  'Het ingevulde e-mailadres is geen geldige e-mail.',
-                'unique' => 'Dit e-mailadres is al ingeschreven.'
+                'email' => 'Het ingevulde e-mailadres is geen geldige e-mail.',
+                'unique' => 'Dit e-mailadres is al ingeschreven.',
             ]
         );
 
@@ -53,24 +52,25 @@ class NewsletterController extends Controller
             return back()
                 ->withErrors($validator);
         }
-
+        //
         $token = Str::uuid();
-        $newsletter = Newsletter::where('status', 'READY')->orderBy('send_at','desc')->first();
-        $featured_newsitem = Cache::remember('featured_news_item', now()->addHours(6), function () {
-            return NewsItem::inRandomOrder()->first();
-        });
-
-        Mail::to($request->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featured_newsitem, $token));
+        //        $newsletter = Newsletter::where('status', 'READY')->orderBy('send_at', 'desc')->first();
+        //        $featured_newsitem = Cache::remember('featured_news_item', now()->addHours(6), function () {
+        //            return NewsItem::inRandomOrder()->first();
+        //        });
+        //
+        //        Mail::to($request->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featured_newsitem, $token));
 
         Subscriber::create([
             'email' => $request->email,
-            'token' => $token
+            'token' => $token,
         ]);
 
         return to_route('newsletter')->with('success', 'Je inschrijving is bevestigd. Check je mailbox!');
     }
 
-    public function unsubscribe($token){
+    public function unsubscribe($token)
+    {
         $subscriber = Subscriber::where('token', $token)->firstOrFail();
         $subscriber->delete();
 

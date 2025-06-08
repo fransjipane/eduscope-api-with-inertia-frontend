@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('invited_writers', function (Blueprint $table) {
             $table->id();
-            $table->string("email")->unique();
-            $table->string("token")->unique();
+            $table->string('email')->unique();
+            $table->string('token')->unique();
         });
     }
 

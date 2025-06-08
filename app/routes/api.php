@@ -73,18 +73,18 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 //
-//Route::get('/mail/{token}', function ($token) {
+// Route::get('/mail/{token}', function ($token) {
 //    $categories = \App\Models\Category::all();
 //    $featuredNewsItem = Cache::remember('featured_news_item', now()->addHours(6), function () {
 //        return \App\Models\Newsitem::inRandomOrder()->first();
 //    });
 //
 //    Mail::to('test@example.com')->send(new Newsletter($categories, $featuredNewsItem, $token));
-////    return new Newsletter($categories, $featuredNewsItem, $token);
-//}
-//);
+// //    return new Newsletter($categories, $featuredNewsItem, $token);
+// }
+// );
 //
-//Route::get('/mail/render', function () {
+// Route::get('/mail/render', function () {
 //    $categories = \App\Models\Category::all();
 //    $featuredNewsItem = Cache::remember('featured_news_item', now()->addHours(6), function () {
 //        return \App\Models\Newsitem::inRandomOrder()->first();
@@ -93,6 +93,6 @@ Route::middleware('auth:sanctum')->group(function () {
 //    $token = Hash::make(Str::random(15));
 //
 //    Mail::to('test@example.com')->send(new Newsletter($categories, $featuredNewsItem, $token));
-////    return new Newsletter($categories, $featuredNewsItem, $token);
-//}
-//);
+// //    return new Newsletter($categories, $featuredNewsItem, $token);
+// }
+// );
