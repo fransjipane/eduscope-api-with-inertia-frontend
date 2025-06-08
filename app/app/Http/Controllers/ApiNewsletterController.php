@@ -18,7 +18,10 @@ class ApiNewsletterController extends Controller
         return NewsletterResource::collection($newsletters);
     }
     public function sendPreview($id) {
-        $newsletter = Newsletter::with('categories')->findOrFail($id);
+        $newsletter = Newsletter::with(['categories.newsitems' => function ($query) {
+            $query->where('status', 'READY');
+        }])->findOrFail($id);
+
         $user = Auth::user();
 
         $featured_newsitem = Cache::remember('featured_news_item', now()->addHours(6), function () {

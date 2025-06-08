@@ -8,13 +8,6 @@
     <link rel="stylesheet" href="{{ base_path('public/css/app.css') }}">
     <link rel="stylesheet" href="{{ base_path('public/css/base.css') }}">
     <link rel="stylesheet" href="{{ base_path('public/css/fonts.css') }}">
-{{--    <link rel="stylesheet" href="{{ base_path('public/css/newsitem.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ base_path('public/css/featured.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/app.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/base.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/newsitem.css') }}">--}}
-{{--    <link rel="stylesheet" href="{{ asset('css/featured.css') }}">--}}
     <title>Nieuwsbrief</title>
 </head>
 <body>
@@ -25,9 +18,17 @@
         @if($category->newsitems->isNotEmpty())
             <h2>{{$category->title}}</h2>
             <ul>
-                @foreach($category->newsitems->take(1) as $newsitem)
-                    @include('emails.partials.newsitem', ['newsitem' => $newsitem])
-                @endforeach
+                @php
+                    $newsitems = $category->newsitems->shuffle()->take(3);
+                @endphp
+
+                @if($newsitems->isNotEmpty())
+                    @foreach($newsitems as $newsitem)
+                        @include('emails.partials.newsitem', ['newsitem' => $newsitem])
+                    @endforeach
+                @else
+                    <li><p>We konden niets vinden binnen deze rubriek.</p></li>
+                @endif
             </ul>
         @endif
     @endforeach

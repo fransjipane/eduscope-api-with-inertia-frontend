@@ -14,14 +14,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory(10)->create();
+        User::factory()->create([
+            'first_name' => 'Remco',
+            'last_name' => 'Minner',
+            'email' => 'remco@eduscope.be',
+            'role' => 'admin',
+            'password' => 'Eduscope123',
+        ]);
 
         User::factory()->create([
-            'first_name' => 'Test',
-            'last_name' => 'User',
-            'email' => 'test@example.com',
-            'role' => 'admin',
-            'password' => 'Azerty123',
+            'first_name' => 'Ciara',
+            'last_name' => 'Dumont',
+            'email' => 'ciara@eduscope.be',
+            'role' => 'writer',
+            'password' => 'Eduscope123',
         ]);
 
         $this->call([

@@ -13,7 +13,7 @@
         @endforeach
     </div>
     <figure>
-        <img class="newsitem-image" src="{{ asset('storage/' . $featured_newsitem->image_url) }}"
+        <img class="newsitem-image" src="{{ asset('storage/' . $newsitem->image_url) }}"
              alt="{{ $newsitem->image_alt }}">
     </figure>
 </li>

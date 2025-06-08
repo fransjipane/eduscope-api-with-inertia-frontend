@@ -14,11 +14,14 @@ class NewsletterCategorySeeder extends Seeder
      */
     public function run(): void
     {
-        $newsletter = Newsletter::first();
+        $newsletters = Newsletter::all();
         $categories = Category::all();
 
-        if ($newsletter && $categories) {
-            $newsletter->categories()->sync($categories->pluck('id')->toArray());
+        if ($newsletters->count() && $categories->count()) {
+            foreach ($newsletters as $newsletter) {
+                $randomCategories = $categories->random(rand(1, $categories->count()))->pluck('id')->toArray();
+                $newsletter->categories()->sync($randomCategories);
+            }
         }
     }
 }

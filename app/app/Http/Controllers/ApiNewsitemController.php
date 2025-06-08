@@ -76,7 +76,12 @@ class ApiNewsitemController extends Controller
 
         $newsitem->sections()->createMany($request->sections);
         foreach ($request->links as $link) {
-            $newsitem->links()->firstOrCreate($link);
+            $link = Link::firstOrCreate(
+                ['url' => $link['url']],
+                ['text' => $link['text'] ?? null]
+            );
+
+            $newsitem->links()->syncWithoutDetaching([$link->id]);
         }
 
         return ['message' => 'The newsitem has been created'];
@@ -139,8 +144,8 @@ class ApiNewsitemController extends Controller
 
             foreach ($request->links as $link) {
                 $link = Link::updateOrCreate(
-                    ['url' => $link['url']], // Zoek op URL
-                    ['text' => $link['text']] // Update/create met tekst
+                    ['url' => $link['url']],
+                    ['text' => $link['text']]
                 );
 
                 $newsitem->links()->attach($link->id);

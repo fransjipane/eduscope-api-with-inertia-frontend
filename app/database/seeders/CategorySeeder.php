@@ -15,17 +15,17 @@ class CategorySeeder extends Seeder
     {
         DB::table('categories')->insert([
             [
-                'title' => 'Science',
+                'title' => 'Blogs',
                 'weight' => 2,
                 'created_at' => now()->format('Y-m-d H:i:s'),
             ],
             [
-                'title' => 'Technology',
+                'title' => 'Podcasts',
                 'weight' => 3,
                 'created_at' => now()->format('Y-m-d H:i:s'),
             ],
             [
-                'title' => 'Design',
+                'title' => 'Evenementen',
                 'weight' => 4,
                 'created_at' => now()->format('Y-m-d H:i:s'),
             ],

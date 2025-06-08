@@ -13,7 +13,8 @@ class LinkSeeder extends Seeder
      */
     public function run(): void
     {
-        Link::create(['url' => 'https://example.com', 'text' => 'Example']);
-        Link::create(['url' => 'https://news.com', 'text' => 'News']);
+        Link::create(['url' => 'https://odisee.be', 'text' => 'Odisee']);
+        Link::create(['url' => 'https://spotify.com', 'text' => 'Spotify']);
+        Link::create(['url' => 'https://odisee.be/eloict', 'text' => 'Elektronica-ICT']);
     }
 }

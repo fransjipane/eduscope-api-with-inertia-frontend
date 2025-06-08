@@ -15,14 +15,16 @@ class NewsitemLinkSeeder extends Seeder
      */
     public function run(): void
     {
-        $newsitem = Newsitem::first();
-        $link = Link::first();
+        $newsitems = Newsitem::take(3)->get();
+        $links = Link::take(3)->get();
 
-        if ($newsitem && $link) {
-            DB::table('newsitem_link')->insert([
-                'newsitem_id' => $newsitem->id,
-                'link_id' => $link->id,
-            ]);
+        foreach ($newsitems as $index => $newsitem) {
+            $link = $links[$index] ?? null;
+
+            if ($link) {
+                $newsitem->links()->attach($link->id);
+            }
         }
+
     }
 }

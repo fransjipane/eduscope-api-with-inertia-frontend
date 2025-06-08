@@ -21,7 +21,9 @@ class NewsitemController extends Controller
 
     public function home()
     {
-        $newsitems = Newsitem::with('sections')->orderBy('updated_at', 'desc')->get();
+        $newsitems = Newsitem::with('sections')
+            ->where('status', 'READY')
+            ->orderBy('updated_at', 'desc')->get();
 
         $featuredNewsItem = Cache::remember('featured_news_item', now()->addHours(6), function () {
             return NewsItem::inRandomOrder()->first();
@@ -41,6 +43,7 @@ class NewsitemController extends Controller
         $otherNewsitems = Newsitem::with(['sections'])
             /* ->where('category_id', $newsitem->category_id) */
             ->where('id', '!=', $newsitem->id)
+            ->where('status', 'READY')
             ->latest()
             ->take(3)
             ->get();
@@ -56,7 +59,9 @@ class NewsitemController extends Controller
     {
         $categories = Category::all();
         $category = Category::findOrFail($id);
-        $newsitems = Newsitem::with('sections')->where('category_id', '=', $id)->orderBy('updated_at', 'desc')->get();
+        $newsitems = Newsitem::with('sections')
+            ->where('status', 'READY')
+            ->where('category_id', '=', $id)->orderBy('updated_at', 'desc')->get();
         $featuredNewsItem = Cache::get('featured_news_item');
 
         return Inertia::render('Home', [

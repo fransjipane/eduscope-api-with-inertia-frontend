@@ -3,7 +3,7 @@ services:
     build: docker
     ports:
       - "8080:80"
-      - "5174:5174"
+      - "5173:5173"
     volumes:
       - "./app:/var/www"
       - "./docker/php.ini:/usr/local/etc/php/php.ini"

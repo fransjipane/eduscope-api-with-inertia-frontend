@@ -15,10 +15,13 @@ Schedule::call(function () {
     $subscribers = Subscriber::all();
     echo $now;
 
-    $newsletter = Newsletter::with('categories')
+    $newsletter = \App\Models\Newsletter::with(['categories.newsitems' => function ($query) {
+        $query->where('status', 'READY');
+    }])
         ->where('send_at', '=', $now)
         ->where('status', '=', 'READY')
         ->first();
+
 
     $featuredNewsitem = Cache::remember('featured_news_item', now()->addHours(6), function () {
         return \App\Models\Newsitem::inRandomOrder()->first();

@@ -12,11 +12,6 @@ class Newsitem extends Model
     protected $fillable = ['title', 'category_id', 'image_url', 'image_alt', 'sections', 'writer_id', 'status', 'admin_comment',];
     protected $appends = ['storage_url'];
 
-    public function letter()
-    {
-        return  $this->belongsTo(Newsletter::class);
-    }
-
     public function writer()
     {
         return $this->belongsTo(User::class);

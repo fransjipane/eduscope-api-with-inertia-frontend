@@ -22,5 +22,10 @@ class NewsletterSeeder extends Seeder
             'status' => 'READY',
             'send_at' => now()->addDays(7),
         ]);
+
+        Newsletter::create([
+            'status' => 'DECLINED',
+            'send_at' => now()->addDays(7),
+        ]);
     }
 }
