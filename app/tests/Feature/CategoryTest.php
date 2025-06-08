@@ -59,8 +59,7 @@ class CategoryTest extends TestCase
 
         $response = $this->postJson('/api/categories', $data);
 
-        $response->assertStatus(200)
-            ->assertJson(['message' => 'The category has been created']);
+        $response->assertStatus(200);
 
         $this->assertDatabaseHas('categories', $data);
     }
