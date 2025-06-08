@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Newsletter;
 use App\Models\Subscriber;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
@@ -13,9 +14,14 @@ Schedule::call(function () {
     $subscribers = Subscriber::all();
     echo $now;
 
-    $newsletter = \App\Models\Newsletter::with(['categories.newsitems' => function ($query) {
-        $query->where('status', 'READY');
-    }])
+    $newsletter = Newsletter::with([
+        'categories' => function ($query) {
+            $query->orderBy('weight', 'desc');
+        },
+        'categories.newsitems' => function ($query) {
+            $query->where('status', 'READY');
+        }
+    ])
         ->where('send_at', '=', $now)
         ->where('status', '=', 'READY')
         ->first();
@@ -25,7 +31,7 @@ Schedule::call(function () {
     });
 
     foreach ($subscribers as $subscriber) {
-        Mail::to($subscriber->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featuredNewsitem, $subscriber->token));
+        \Illuminate\Support\Facades\Mail::to($subscriber->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featuredNewsitem, $subscriber->token));
     }
 
-})->everyFifteenSeconds();
+})->everySecond();

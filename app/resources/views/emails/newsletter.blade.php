@@ -18,20 +18,13 @@
         @if($category->newsitems->isNotEmpty())
             <h2>{{$category->title}}</h2>
             <ul>
-                @php
-                    $newsitems = $category->newsitems->shuffle()->take(3);
-                @endphp
-
-                @if($newsitems->isNotEmpty())
-                    @foreach($newsitems as $newsitem)
-                        @include('emails.partials.newsitem', ['newsitem' => $newsitem])
-                    @endforeach
-                @else
-                    <li><p>We konden niets vinden binnen deze rubriek.</p></li>
-                @endif
+                @foreach($category->newsitems->take(1) as $newsitem)
+                    @include('emails.partials.newsitem', ['newsitem' => $newsitem])
+                @endforeach
             </ul>
         @endif
     @endforeach
+
     <section class="newsletter-section ict-opleiding">
         <h2>Bachelor Elektronica-ICT aan de Technologiecampus Gent</h2>
 

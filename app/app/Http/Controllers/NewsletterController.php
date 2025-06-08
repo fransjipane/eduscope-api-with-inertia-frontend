@@ -52,14 +52,14 @@ class NewsletterController extends Controller
             return back()
                 ->withErrors($validator);
         }
-
+//
         $token = Str::uuid();
-        $newsletter = Newsletter::where('status', 'READY')->orderBy('send_at', 'desc')->first();
-        $featured_newsitem = Cache::remember('featured_news_item', now()->addHours(6), function () {
-            return NewsItem::inRandomOrder()->first();
-        });
-
-        Mail::to($request->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featured_newsitem, $token));
+//        $newsletter = Newsletter::where('status', 'READY')->orderBy('send_at', 'desc')->first();
+//        $featured_newsitem = Cache::remember('featured_news_item', now()->addHours(6), function () {
+//            return NewsItem::inRandomOrder()->first();
+//        });
+//
+//        Mail::to($request->email)->send(new \App\Mail\Newsletter($newsletter->categories, $featured_newsitem, $token));
 
         Subscriber::create([
             'email' => $request->email,

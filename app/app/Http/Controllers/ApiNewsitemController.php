@@ -137,7 +137,7 @@ class ApiNewsitemController extends Controller
             'sections.*.order' => 'required_with:sections|integer|min:0',
             'sections.*.text' => 'required_with:sections|string',
             'links' => 'nullable|array',
-            'links.*.url' => 'required_with:links|url|max:225',
+            'links.*.url' => 'required_with:links|url|max:225|distinct',
             'links.*.text' => 'required_with:links|string',
         ],
             [
@@ -163,6 +163,7 @@ class ApiNewsitemController extends Controller
 
                 'links.array' => 'Links moeten een array zijn.',
                 'links.*.url.required_with' => 'De URL is verplicht wanneer er links zijn.',
+                'links.*.url.distinct' => 'Je mag niet dezelfde URL meerdere keren toevoegen.',
                 'links.*.url.url' => 'De URL moet een geldig webadres zijn.',
                 'links.*.url.max' => 'De URL mag maximaal 225 tekens bevatten.',
                 'links.*.text.required_with' => 'De tekst is verplicht wanneer er links zijn.',
@@ -236,7 +237,14 @@ class ApiNewsitemController extends Controller
         $request->validate([
             'status' => 'required|in:DRAFT,DECLINED,READY',
             'admin_comment' => 'nullable|string|max:255',
-        ]);
+        ],
+        [
+        'status.required' => 'De status is verplicht.',
+        'status.in' => 'De opgegeven status is ongeldig. Kies uit: DRAFT, DECLINED of READY.',
+        'admin_comment.string' => 'De opmerking moet een tekst zijn.',
+        'admin_comment.max' => 'De opmerking mag niet langer zijn dan 255 tekens.',
+    ]
+        );
 
         $newsitem->update([
             'status' => $request->status,
